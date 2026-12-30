@@ -964,9 +964,10 @@ const PLAN={
  '2026-12-26':[{k:'REST',title:'Nghỉ',sub:'Không tập bù buổi đã lỡ. Đi bộ cho đủ bước.'}],
  '2026-12-28':[{k:'LA',note:'RIR 3, mức tạ ghi ở từng bài. Còn mệt, chóng mặt hoặc tim đập nhanh thì dời sang mai.'}],
  '2026-12-29':[{k:'UA',note:'RIR 2, mức tạ ghi ở từng bài.'}],
- '2026-12-30':[{k:'LB',note:'RIR 2–3, mức tạ ghi ở từng bài. Đùi còn ê từ T2 thì leg press làm 2 set. Lưng dưới đau quá 3/10 thì bỏ back extension và farmer carry.'}],
+ '2026-12-30':[{k:'REST',title:'Nghỉ tạ · đi bộ 30–40 phút',sub:'Lower B dời sang T6 1/1.'}],
  '2026-12-31':[{k:'REST',title:'Nghỉ tạ · checkpoint',sub:'Sáng nay, trước khi ăn uống: cân, đo eo ngang rốn, đo vòng vai (quấn quanh hai vai, chỗ rộng nhất), chụp ảnh.'}],
- '2027-01-01':[{k:'UB',opt:true,note:'Tuỳ chọn: 3 buổi chính của tuần là Lower A, Upper A, Lower B. RIR 2, mức tạ ghi ở từng bài.'}]
+ '2027-01-01':[{k:'LB',note:'RIR 2–3, mức tạ ghi ở từng bài. Lưng dưới đau quá 3/10 thì bỏ back extension và farmer carry.'}],
+ '2027-01-02':[{k:'UB',opt:true,note:'Tuỳ chọn, RIR 2, mức tạ ghi ở từng bài. Vai trái đau quá 3/10 thì giảm tạ hoặc bỏ bài đó, vì mai có cầu lông.'}]
 };
 function busyDay(ds){const d=parse(ds);if(d.getDay()===0||d.getDay()===6)return false;let c=0;for(let i=1;i<=d.getDate();i++){const x=new Date(d.getFullYear(),d.getMonth(),i).getDay();if(x!==0&&x!==6)c++;}return c<=5;}
 function loggedLift(ds){for(const k of ALL_LIFT){if(hasData(S.sessions[ds+'|'+k]))return k;}return null;}
@@ -1334,6 +1335,7 @@ $('cal').addEventListener('click',openDay);
 $('phase-table').innerHTML=PHASES.map(p=>'<tr class="'+(TODAY>=p.from&&TODAY<=p.to?'now':'')+'"><td class="n">'+p.wk+'<br><span class="xs muted" style="font-family:var(--f-body)">'+dm(p.from)+'–'+dm(p.to)+'</span></td><td>'+esc(p.name)+'</td><td>'+esc(p.setTxt)+'</td><td class="n">'+p.rir+'</td><td class="n">'+p.rirI+'</td></tr>').join('');
 $('guide').innerHTML=GUIDE;
 const CHANGELOG=[
+ ['30/12/2026','W53: Lower B chuyển sang T6 1/1, Upper B (tuỳ chọn) sang T7 2/1 theo lịch cá nhân; T4 và T5 nghỉ tạ. Bài, set và mức tạ giữ nguyên; tổng số set cả tuần không đổi thì đổi ngày tập gần như không ảnh hưởng mức tăng cơ (suy ra từ Schoenfeld et al. 2019).'],
  ['30/12/2026','W53: dời Lower B từ T5 31/12 sang T4 30/12, T5 nghỉ tạ, vì tối 31/12 bận. Bài, set và mức tạ giữ nguyên; tổng số set cả tuần không đổi thì đổi ngày tập gần như không ảnh hưởng mức tăng cơ (suy ra từ Schoenfeld et al. 2019). Sáng 31/12 vẫn cân, đo và chụp ảnh.'],
  ['28/12/2026','W53: 3 buổi chính/tuần (Lower A, Upper A, Lower B), Upper B tuỳ chọn vì lịch bận; cùng tổng số set thì tập nhiều hay ít buổi cho mức tăng cơ gần như nhau (Schoenfeld et al. 2019). Thêm mức tạ cho từng bài theo log 22/12 và 25/12: tăng 1-arm row 22,5, straight-arm 32,5, calf 70, farmer 20; pull-up đỡ 50; hạ rear delt 32,5. Bulgarian split squat còn 2 set nhẹ. Lower B dùng back extension thay RDL, standing calf thay seated. Calo giữ nguyên.'],
  ['22/12/2026','Lower B 22/12: back extension 45° thay RDL, Bulgarian split squat 1 set không tạ, bỏ farmer carry và core, vì là buổi chân đầu sau gần 4 tuần, tập muộn, có tiền sử co rút lưng dưới. Giảm khối lượng buổi đầu để hạn chế đau cơ (Nosaka et al. 2001).'],
