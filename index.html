@@ -202,6 +202,7 @@ nav.tabs a{height:var(--nav-h);display:grid;place-items:center;text-decoration:n
 .shp{display:block;width:100%;height:min(34vh,300px);object-fit:cover;background:var(--sunk)}
 .sst{padding:14px 18px 0;color:var(--fg2)}.sst .lk{display:flex}.sst.bad{color:var(--bad)}
 .sto{padding:16px 18px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sto b{font-size:52px;font-weight:300;letter-spacing:-.04em;line-height:1}.sto span{color:var(--muted)}
+.stn{padding:14px 18px 0;font-size:14px;color:var(--muted)}.stn input{display:block;width:100%;font-size:22px;color:var(--fg);border-bottom-color:transparent}.stn input:focus{border-bottom-color:var(--p)}
 .srs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.srs li{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:2px 16px;padding:8px 18px 14px;border-bottom:1px solid var(--line)}.srs .nm{grid-column:1/4;font-size:18px;border-bottom-color:transparent}.srs .nm:focus{border-bottom-color:var(--p)}.srs label{font-size:14px;color:var(--muted);min-width:0}.srs label input{display:block;font-size:20px;color:var(--fg);padding:2px 0;font-variant-numeric:tabular-nums}.srs .iconbtn{width:44px;height:44px;font-size:22px;display:grid;place-items:center;color:var(--muted)}
 .sf{padding:14px 18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.sf label{font-size:14px;color:var(--muted);min-width:0}.sf label input,.sf label select{display:block;font-size:18px;color:var(--fg)}.sf .f{grid-column:1/-1}.sf .ck2{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px;color:var(--fg);line-height:1.35}.sf .ck2 input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--fg)}@media (max-width:350px){nav.tabs .in{grid-template-columns:1fr 1fr 56px 1fr 1fr}nav.tabs a{font-size:13px}}
 .sgo{position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px))}.sgo .btn{width:100%}.sgo .btn:disabled{opacity:.35}
@@ -1451,7 +1452,7 @@ $('food').addEventListener('change',e=>{const t=e.target,d=t.dataset;
 /* ================= CHỤP MÓN =================
    Ảnh được thu nhỏ ngay trên máy (bỏ luôn vị trí chụp), lưu trong IndexedDB của máy, không nằm trong bản sao lưu.
    READER là địa chỉ dịch vụ đọc ảnh. Để trống thì app cho nhập tay. Mã mở dịch vụ do máy tự tạo, chỉ nằm trên máy này. */
-const READER='',RK='so-tap-doc-anh';
+const READER='https://so-tap-doc-anh.huynhducnguyen-forwork.workers.dev',RK='so-tap-doc-anh';
 const rkey=()=>{try{return localStorage.getItem(RK)||'';}catch(e){return '';}};
 /* thịt ở đây tính lúc chín, vì ảnh chụp đồ đã nấu */
 const SF={};
@@ -1506,16 +1507,16 @@ function zst(s,bad){Z.st=s;Z.bad=!!bad;renderShot();}
 async function doRead(){
  if(!Z)return;
  if(!canRead()){zst('Phần đọc ảnh chưa bật. Chọn món ở dưới, app tự cộng.');return;}
- if(needPair()){zst('Bấm một lần để bật đọc ảnh trên máy này.');return;}
+ if(needPair()){zst('Bấm một lần để bật đọc ảnh trên máy này. Ảnh chỉ gửi tới dịch vụ đọc ảnh của bạn, không lưu ở đó.');return;}
  if(navigator.onLine===false){zst('Đang mất mạng. Chọn món ở dưới, app tự cộng.',1);return;}
  if(Z.ctl)Z.ctl.abort();
  const z=Z,ctl=z.ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);
  z.busy=true;zst('Đang đọc ảnh…');
  let msg='',bad=false;
  try{
-  const rows=cleanRead(await askRead(z.blob,z.ghi.trim(),ctl.signal));
+  const o=await askRead(z.blob,z.ghi.trim(),ctl.signal),rows=cleanRead(o);
   if(Z!==z||z.ctl!==ctl)return;
-  if(rows.length){z.rows=z.rows.filter(q=>!q.ai).concat(rows);z.ai=true;msg='Số ước từ ảnh, có thể lệch khoảng một phần ba. Sửa lại gram nếu bạn biết.';}
+  if(rows.length){z.rows=z.rows.filter(q=>!q.ai).concat(rows);z.ai=true;z.ten=String(o.dish||'').trim().slice(0,60);msg=zsum()[0]>1200?'Tổng khá cao. Nếu đây là mâm nhiều người, ghi phần bạn ăn vào ô dưới rồi đọc lại.':'Số ước từ ảnh, có thể lệch khoảng một phần ba. Sửa lại gram nếu bạn biết.';}
   else{msg='Không thấy món ăn trong ảnh. Chọn món ở dưới nha.';bad=true;}
  }catch(e){if(Z!==z||z.ctl!==ctl)return;bad=true;msg=(e&&e.name==='AbortError'?'Đọc ảnh lâu quá nên đã dừng.':e instanceof TypeError?'Chưa nối được phần đọc ảnh.':(e&&e.message)||'Chưa đọc được ảnh này.')+' Thử lại, hoặc chọn món ở dưới.';}
  finally{clearTimeout(tm);}
@@ -1533,6 +1534,7 @@ function renderShot(){
  w.innerHTML='<div class="sh"><button class="lk" data-z="x">Huỷ</button><h2 id="shot-t">'+(Z.edit!=null?'Sửa món':'Món vừa chụp')+'</h2><span class="lk pk">Chụp lại<input class="pick" type="file" accept="image/*" capture="environment" data-shot aria-label="Chụp lại"></span></div>'+
   (Z.url?'<img class="shp" src="'+Z.url+'" alt="Ảnh món vừa chụp">':'')+
   (Z.st?'<div class="sst'+(Z.bad?' bad':'')+'" role="status">'+esc(Z.st)+(needPair()&&!Z.busy&&Z.blob?'<button class="lk" data-z="pair">Bật đọc ảnh</button>':'')+'</div>':'')+
+  (Z.ten!=null&&Z.rows.length?'<label class="stn">Tên bữa này<input type="text" data-z-ten value="'+esc(Z.ten)+'" placeholder="'+esc(sname0())+'"></label>':'')+
   '<p class="sto num" id="shot-s">'+zTot()+'</p>'+
   '<ul class="srs">'+Z.rows.map((q,i)=>{const m=zk(q);return '<li data-i="'+i+'"><input class="nm" type="text" data-zf="n" value="'+esc(q.n)+'" placeholder="Tên món" aria-label="Tên món"><button class="iconbtn" data-zdel="'+i+'" aria-label="Bỏ '+esc(q.n||'món này')+'">×</button><label>'+(q.u==='g'?'Gram':q.u==='lon'?'Số lon':'Số phần')+'<input type="text" inputmode="decimal" data-zf="g" value="'+esc(q.g?String(q.g).replace('.',','):'')+'"></label><label>Calo<input type="text" inputmode="numeric" data-zf="k" value="'+zv(m[0])+'" placeholder="0"></label><label>Đạm, g<input type="text" inputmode="numeric" data-zf="p" value="'+zv(m[1])+'" placeholder="0"></label></li>';}).join('')+'</ul>'+
   '<div class="sf"><label class="f">Thêm món<select data-zadd><option value="">Chọn món</option><optgroup label="Cân lúc chín">'+Object.keys(SF).map(op).join('')+'</optgroup><optgroup label="Ăn quán, ước chừng">'+Object.keys(OUT).map(op).join('')+'</optgroup><option value="khac">Món khác, tự nhập</option></select></label>'+
@@ -1545,16 +1547,17 @@ function renderShot(){
 }
 function openShot(){const d=$('shot');renderShot();if(!d.open)d.showModal();d.scrollTop=0;document.documentElement.style.overflow='hidden';}
 function closeShot(){if(!Z)return;if(Z.ctl)Z.ctl.abort();if(Z.url)URL.revokeObjectURL(Z.url);Z=null;document.documentElement.style.overflow='';if($('shot').open)$('shot').close();$('shot-w').innerHTML='';}
-const sname=()=>{const a=Z.rows.filter(q=>zk(q)[0]>0).map((q,i)=>{const n=q.n.trim()||'Món khác';return i?n[0].toLowerCase()+n.slice(1):n;});return a.slice(0,3).join(', ')+(a.length>3?' và '+(a.length-3)+' món nữa':'');};
+const sname=()=>(Z.ten||'').trim()||sname0();
+const sname0=()=>{const a=Z.rows.filter(q=>zk(q)[0]>0).map((q,i)=>{const n=q.n.trim()||'Món khác';return i?n[0].toLowerCase()+n.slice(1):n;});return a.slice(0,3).join(', ')+(a.length>3?' và '+(a.length-3)+' món nữa':'');};
 async function takeShot(f){
  let b;try{b=await shrink(f);}catch(e){if(Z)zst('Không mở được ảnh này. Chụp lại nha.',1);else toast('Không mở được ảnh này.');return;}
- if(Z){if(Z.ctl)Z.ctl.abort();if(Z.url)URL.revokeObjectURL(Z.url);Z.rows=Z.rows.filter(q=>!q.ai);}
+ if(Z){if(Z.ctl)Z.ctl.abort();if(Z.url)URL.revokeObjectURL(Z.url);Z.rows=Z.rows.filter(q=>!q.ai);Z.ten=null;}
  else{rollDay();const h=nowH();Z={rows:[],ghi:'',edit:null,ds:TODAY,slot:near(h),at:h};}
  Z.blob=b;Z.url=URL.createObjectURL(b);Z.nu=true;Z.busy=false;openShot();doRead();
 }
 function editShot(i){
  const q=FO.ex[i];if(!q||!q.it)return;
- Z={rows:q.it.map(a=>({n:a[0],g:a[1],u:a[2],per:a.slice(3,7),ai:a[7]||0})),ghi:'',edit:i,ds:curDate,slot:q.slot,at:q.at%24,ph:q.ph,ai:!!q.ai,st:''};
+ Z={rows:q.it.map(a=>({n:a[0],g:a[1],u:a[2],per:a.slice(3,7),ai:a[7]||0})),ghi:'',edit:i,ds:curDate,slot:q.slot,at:q.at%24,ph:q.ph,ai:!!q.ai,st:'',ten:q.t?q.n:null};
  const z=Z;openShot();
  if(q.ph)phDo(0,s=>s.get(q.ph)).then(b=>{if(b&&Z===z&&!z.blob){z.blob=b;z.url=URL.createObjectURL(b);renderShot();}}).catch(()=>{});
 }
@@ -1563,7 +1566,7 @@ function mvRep(o,q,a,b){if(!q.rp||a===b)return;if(!o.ex.some(x=>x!==q&&x.rp&&x.s
 async function saveShot(){
  const z=Z,rows=z.rows.filter(q=>zk(q)[0]>0),s=zsum(),none=rows.every(q=>q.per[2]==null),o=foodOf(z.ds),r4=v=>v==null?null:Math.round(v*1e4)/1e4;
  const q={n:sname(),m:[Math.round(s[0]),Math.round(s[1]*10)/10,none?null:Math.round(s[2]*10)/10,none?null:Math.round(s[3]*10)/10],out:1,slot:z.slot,at:late(z.at),it:rows.map(a=>[a.n.trim()||'Món khác',a.g,a.u].concat(a.per.map(r4),a.ai?1:0))};
- if(!none&&s[4])q.u=1;if(rows.some(a=>a.ai))q.ai=1;if(z.ph)q.ph=z.ph;
+ if((z.ten||'').trim())q.t=1;if(!none&&s[4])q.u=1;if(rows.some(a=>a.ai))q.ai=1;if(z.ph)q.ph=z.ph;
  if(z.nu&&z.blob){const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await phDo(1,st=>st.put(z.blob,id));q.ph=id;}catch(e){}}
  if(Z!==z)return;
  const old=z.edit!=null?o.ex[z.edit]:null,rep=zRep()===true,lost=z.nu&&!q.ph;
@@ -1590,6 +1593,7 @@ $('shot').addEventListener('click',e=>{
 $('shot').addEventListener('focusin',e=>{if(Z&&e.target.dataset.zf==='k'){const q=Z.rows[+e.target.closest('li').dataset.i];q.b=q.per.slice();}});
 $('shot').addEventListener('input',e=>{
  const t=e.target,f=t.dataset.zf;if(!Z)return;
+ if('zTen'in t.dataset){Z.ten=t.value;return;}
  if('zGhi'in t.dataset){Z.ghi=t.value;return;}
  if(!f)return;const li=t.closest('li'),q=Z.rows[+li.dataset.i],set=(k,v)=>{li.querySelector('[data-zf='+k+']').value=zv(v);},v=num(t.value);
  if(f==='n'){q.n=t.value;return;}
