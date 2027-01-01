@@ -1,0 +1,11 @@
+Hình cơ trong thư mục này (img/anat/*.webp)
+
+Dựng từ mô hình giải phẫu Écorché (https://github.com/Charleeh/ecorche), giấy phép CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Mô hình đó dựa trên:
+- BodyParts3D, © The Database Center for Life Science, CC BY 4.0
+- Z-Anatomy của Gauthier Kervyn, CC BY-SA 4.0
+
+Đã thay đổi so với bản gốc: đặt tư thế, tô màu nhóm cơ, thêm dụng cụ tập, xuất thành hình phẳng.
+Các hình này giữ cùng giấy phép CC BY-SA 4.0. Giấy phép này chỉ áp dụng cho hình trong thư mục, không áp dụng cho mã nguồn của app.
+
+Tên file: <bài>-0.webp lúc đầu, <bài>-1.webp lúc cuối, <bài>-m.webp dải 5 khung ở giữa.
