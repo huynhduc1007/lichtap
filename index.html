@@ -119,8 +119,8 @@ textarea{resize:vertical;min-height:56px}
 
 /* hình cơ */
 .pl{position:relative;display:block;width:100%;overflow:hidden}.pl>span{position:absolute;display:block}
-.pl img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}.pl .km{position:absolute;inset:0;background-size:500% 100%;background-repeat:no-repeat}
-.mv img,.mv .km{visibility:hidden}.mv[data-f="0"] .k0,.mv[data-f="6"] .k1,.mv:not([data-f="0"]):not([data-f="6"]) .km{visibility:visible}
+.pl img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}.pl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mv img{visibility:hidden}.mv[data-f="0"]:not(.on) .k0,.mv[data-f="1"]:not(.on) .k1{visibility:visible}.mv:not(.on) canvas{visibility:hidden}
 .exg{list-style:none;padding:0;gap:0;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .exg>li{border-bottom:1px solid var(--line);min-width:0}.exg>li:nth-child(odd){border-right:1px solid var(--line)}.exg>li.w{grid-column:1/-1;border-right:0}
 .exg a{display:flex;flex-direction:column;height:100%;padding:0 0 14px;color:inherit;text-decoration:none}.exg .fg{background:var(--fig);padding:14px 14px 8px}.exg .tx{padding:8px 16px 0;margin-top:auto;display:grid;gap:2px}
@@ -602,6 +602,7 @@ nav.tabs a{height:var(--nav-h);display:grid;place-items:center;text-decoration:n
 <div class="timer" id="timer" hidden role="timer"><span class="xs">Nghỉ</span><b id="timer-t">0:00</b><button id="timer-add">+30s</button><button id="timer-x" aria-label="Tắt hẹn giờ">×</button></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
+<script src="stage3d.js"></script>
 <script>
 (function(){
 'use strict';
@@ -609,82 +610,82 @@ const PROGRAM={
  UA:{name:'Upper A',sub:'Đẩy/kéo nặng',plate:'blue',ex:[
   {id:'ua1',name:'Machine chest press',sets:4,reps:'6–8',top:8,rest:'nghỉ 2–3 phút',main:true,yt:'machine chest press proper form',note:'Không hạ quá sâu: dừng khi khuỷu ngang thân.',
    how:['Chỉnh ghế để tay cầm ngang giữa ngực. Lưng và đầu áp đệm, ép hai bả vai ra sau và xuống, giữ suốt set.','Khuỷu tạo góc khoảng 45–60° với thân, không bè ngang 90°.','Đẩy ra tới gần thẳng tay, không khoá cứng khuỷu, vai không nhô khỏi đệm.','Hạ về 2–3 giây, dừng khi khuỷu ngang thân.'],
-   v:{from:'2026-11-16',name:'Bench đòn hoặc machine chest press',yt:'barbell bench press proper form',note:'Bench đòn chỉ khi tuần trước đau ngực 0–1/10. Bắt đầu 60 kg × 8, chạm ngực có kiểm soát, không nảy.',
-    how:['Nằm mắt ngay dưới đòn. Bả vai ép ra sau và xuống, ngực ưỡn nhẹ, hai chân đạp chắc xuống sàn.','Tay cầm rộng hơn vai khoảng một nắm tay, cổ tay thẳng trên khuỷu.','Hạ 2 giây, chạm nhẹ vùng dưới ngực, khuỷu khoảng 45–70°. Không nảy đòn.','Đẩy lên và hơi về phía mặt, mông luôn chạm ghế. Dùng thanh an toàn hoặc người canh khi nặng.']}},
+   v:{from:'2026-11-16',name:'Bench đòn hoặc machine chest press',yt:'barbell bench press proper form',note:'Chỉ làm bench đòn khi thành ngực gần như không đau (0–1/10) lúc ấn vào và lúc cử động. Khởi động đòn không × 10, 40 kg × 6, rồi vào set chính 60 kg × 8. Tức hoặc nặng ngực, đau lan ra tay hay hàm, khó thở thì ngừng tập và gọi cấp cứu 115 ngay.',
+    how:['Đặt thanh an toàn thấp hơn ngực một chút khi ưỡn, cao hơn cổ khi nằm phẳng. Tập một mình mà không có thì nhờ người canh.','Nằm mắt ngay dưới đòn. Bả vai ép ra sau và xuống, ngực ưỡn nhẹ, chân đạp chắc. Tay rộng hơn vai khoảng một nắm tay, ngón cái vòng qua đòn.','Nhấc đòn ra ngay trên vai, tay thẳng. Hạ 2 giây, chạm nhẹ vùng dưới ngực, khuỷu khoảng 45–70°. Không nảy đòn.','Đẩy lên và hơi về phía mặt, mông luôn chạm ghế. Xong set đưa đòn chạm giá rồi mới hạ vào móc.']}},
   {id:'ua2',name:'Row có tì ngực',sets:3,reps:'6–10',top:10,rest:'nghỉ 2 phút',main:true,yt:'chest supported row machine form',note:'Kéo tay cầm về ngực dưới, khuỷu mở khoảng 30–45°, siết bả vai 1 giây ở cuối; khi hạ để bả vai trượt ra trước hết mức. Máy bận thì làm Dumbbell chest-supported row trên ghế dốc 30–45°, cùng số set và rep.',
-   how:['Ngực tì đệm, chân đặt vững.','Mở đầu bằng kéo bả vai về sau, rồi kéo khuỷu về phía hông.','Dừng 1 giây khi khuỷu ra sau thân, siết lưng giữa.','Duỗi tay về trước 2 giây, để bả vai trượt ra trước cho lưng được giãn.']},
+   how:['Chỉnh ghế để đệm đỡ ngang xương ức, chân đặt vững. Ngực không rời đệm suốt set.','Mở đầu bằng kéo bả vai về sau, rồi kéo khuỷu về phía hông.','Dừng 1 giây khi khuỷu hơi qua thân, siết lưng giữa, vai không nhô ra trước.','Duỗi tay về trước 2 giây, để bả vai trượt ra trước cho lưng được giãn.']},
   {id:'ua3',name:'Lat pulldown tay trung tính',sets:3,reps:'8–10',top:10,rest:'nghỉ 2 phút',yt:'neutral grip lat pulldown form',
-   how:['Chỉnh đệm đùi cho chặt. Ngả người ra sau khoảng 10–15°, ngực hướng lên.','Kéo tay cầm xuống ngực trên, nghĩ tới việc đưa khuỷu xuống túi quần sau.','Không giật người ra sau để lấy đà.','Lên lại 2 giây tới khi tay gần thẳng và thấy lưng xô được kéo giãn.']},
-  {id:'ua4',name:'Machine shoulder press',sets:3,reps:'10–12',top:12,rest:'nghỉ 90 giây',yt:'machine shoulder press proper form',note:'Tạ vừa phải, 10–12 rep để vai trái chịu tải nhẹ hơn. Sáng nay vai trái đau hơn hôm CN thì bỏ bài này.',
-   how:['Chỉnh ghế để tay cầm bắt đầu ngang cằm. Máy có tay cầm trung tính (lòng bàn tay hướng vào nhau) thì dùng loại đó.','Lưng áp đệm, siết bụng, không ưỡn lưng dưới.','Đẩy lên tới gần thẳng tay, không nhún vai lên tai.','Hạ 2–3 giây về ngang cằm, không sâu hơn. Vai trái đau quá 3/10 thì giảm tạ hoặc chỉ tập nửa trên biên độ.']},
+   how:['Hạ đệm đùi chạm chặt đùi. Ngả người ra sau khoảng 10–15°, siết bụng, không ưỡn lưng dưới.','Kéo tay cầm xuống ngực trên, nghĩ tới việc đưa khuỷu xuống túi quần sau.','Không giật người ra sau để lấy đà.','Lên lại 2 giây tới khi tay gần thẳng và thấy lưng xô được kéo giãn.']},
+  {id:'ua4',name:'Machine shoulder press',sets:3,reps:'10–12',top:12,rest:'nghỉ 90 giây',yt:'machine shoulder press proper form',note:'Tạ vừa phải, 10–12 rep để vai chịu tải nhẹ hơn. Hôm nay vai đau hơn buổi trước thì bỏ bài này.',
+   how:['Chỉnh ghế để tay cầm bắt đầu ngang cằm. Máy có tay cầm trung tính (lòng bàn tay hướng vào nhau) thì dùng loại đó.','Lưng áp đệm, siết bụng, không ưỡn lưng dưới.','Đẩy lên tới gần thẳng tay, không nhún vai lên tai.','Hạ 2–3 giây về ngang cằm, không sâu hơn. Vai đau quá 3/10 thì giảm tạ, vẫn đau thì đổi sang máy đẩy ngực.']},
   {id:'ua6',name:'Lateral raise tạ đơn',iso:true,sets:4,reps:'12–15',top:15,rest:'chuyển ngay sang EZ curl. 2 set cuối làm riêng',ss:'A',yt:'dumbbell lateral raise proper form',
-   how:['Đứng thẳng hoặc hơi nghiêng trước, khuỷu hơi cong.','Nâng tay sang ngang và hơi về trước (khoảng 30° trước thân) tới ngang vai.','Dẫn bằng khuỷu, không nhún vai, không đung đưa người.','Hạ chậm 2–3 giây.']},
+   how:['Đứng thẳng hoặc hơi nghiêng trước, khuỷu hơi cong.','Nâng tay sang ngang và hơi về trước (khoảng 30° trước thân), dừng ngang vai hoặc thấp hơn một chút.','Ngón cái hơi hướng lên, tay không thấp hơn khuỷu. Không nhún vai, không đung đưa người.','Hạ chậm 2–3 giây. Vai khó chịu thì dừng thấp hơn hoặc giảm tạ.']},
   {id:'ua7',name:'EZ curl',iso:true,sets:2,reps:'10–12',top:12,rest:'nghỉ 60–90 giây rồi lặp lại cặp',ss:'A',yt:'ez bar curl proper form',
-   how:['Đứng thẳng, khuỷu sát thân và đứng yên.','Cuốn tạ lên tới khi cẳng tay gần thẳng đứng, khuỷu không đưa ra trước.','Không ngả lưng lấy đà.','Hạ 2–3 giây tới gần thẳng tay.']},
+   how:['Đứng thẳng, khuỷu sát thân và đứng yên.','Cuốn tạ lên tới ngang ngực trên, siết bắp tay. Khuỷu gần như không đưa ra trước.','Siết bụng, không ngả lưng lấy đà.','Hạ 2–3 giây tới gần thẳng tay.']},
   {id:'ua5',name:'Face pull',iso:true,sets:3,reps:'12–15',top:15,rest:'chuyển ngay sang pushdown',ss:'B',yt:'cable face pull proper form',
-   how:['Ròng rọc cao ngang mắt, dây thừng, cầm sao cho ngón cái hướng về phía bạn.','Kéo dây về phía trán, tách hai tay sang hai bên, khuỷu cao ngang vai.','Cuối động tác xoay tay ra sau như tư thế khoe bắp tay, giữ 1 giây.','Tạ nhẹ, không ngả người ra sau.']},
+   how:['Ròng rọc cao ngang mắt, dây thừng, cầm sao cho ngón cái hướng về phía bạn.','Kéo dây về phía trán, tách hai tay sang hai bên, khuỷu cao ngang vai.','Cuối động tác xoay cẳng tay lên gần thẳng đứng, khuỷu ngang thân, không kéo ra sau lưng. Giữ 1 giây.','Tạ nhẹ, không ngả người ra sau.']},
   {id:'ua8',name:'Triceps pushdown',iso:true,sets:2,reps:'10–12',top:12,rest:'nghỉ 60 giây rồi lặp lại cặp',ss:'B',yt:'triceps rope pushdown proper form',
-   how:['Ròng rọc cao, dây thừng hoặc thanh thẳng. Khuỷu kẹp sát hông, người hơi nghiêng trước.','Ép tay xuống tới thẳng, siết tay sau 1 giây.','Chỉ cẳng tay di chuyển, khuỷu đứng yên.','Lên lại tới khi cẳng tay qua song song sàn.']}
+   how:['Ròng rọc cao, dây thừng hoặc thanh thẳng. Khuỷu kẹp sát hai bên sườn, người hơi nghiêng trước.','Ép tay xuống tới thẳng, không khoá cứng, cổ tay thẳng. Siết tay sau 1 giây.','Chỉ cẳng tay di chuyển, khuỷu đứng yên.','Lên lại tới khi cẳng tay qua song song sàn.']}
  ]},
  LA:{name:'Lower A',sub:'Squat',plate:'red',ex:[
   {id:'la1',name:'Back squat',sets:3,reps:'5–8',top:8,rest:'nghỉ 3 phút',main:true,yt:'back squat proper form',note:'Tuần đầu 60 kg × 8. Lưng còn ê thì dùng hack squat.',
-   how:['Đòn đặt trên cơ thang theo kiểu bạn đã quen. Chân rộng bằng vai, mũi chân xoay ra 15–30°.','Hít sâu vào bụng và gồng bụng quanh thân (brace) trước mỗi rep.','Gập hông và gối cùng lúc, gối đi theo hướng mũi chân. Xuống tới đùi song song, sâu hơn nếu lưng vẫn giữ thẳng.','Đẩy cả bàn chân, ngực và hông lên cùng lúc, mông không bật lên trước. Lưng dưới bị cụp ở đáy thì giảm độ sâu.']},
+   how:['Đặt thanh an toàn của rack thấp hơn vị trí đòn ở đáy vài cm. Đòn nằm trên cơ thang, chân rộng bằng vai, mũi chân xoay ra 15–30°.','Hít sâu vào bụng và gồng bụng quanh thân (brace) trước mỗi rep, qua đoạn khó nhất mới thở ra.','Gập hông và gối cùng lúc, gối đi theo hướng mũi chân. Xuống tới đùi song song, sâu hơn nếu lưng vẫn giữ thẳng.','Đẩy cả bàn chân, ngực và hông lên cùng lúc. Lưng dưới cụp ở đáy hoặc đau trước gối thì giảm độ sâu và giảm tạ.']},
   {id:'la2',name:'Hip thrust',sets:3,reps:'8–10',top:10,rest:'nghỉ 2 phút',main:true,yt:'barbell hip thrust proper form',
-   how:['Lưng trên (ngay dưới bả vai) tựa ghế, đòn có đệm đặt ngang hông. Bàn chân đặt sao cho ở đỉnh động tác cẳng chân thẳng đứng.','Cằm hơi cúi, mắt nhìn trước, hạ xương sườn xuống.','Đẩy gót, siết mông nâng hông tới khi thân song song sàn. Giữ 1 giây.','Không ưỡn lưng dưới ở đỉnh: lực đến từ hông.']},
+   how:['Lưng trên (ngay dưới bả vai) tựa ghế, đòn có đệm đặt ngang hông. Bàn chân đặt sao cho ở đỉnh động tác cẳng chân thẳng đứng.','Cằm hơi cúi, mắt nhìn về phía gối, hạ xương sườn xuống.','Đẩy gót, siết mông nâng hông tới khi thân song song sàn. Giữ 1 giây.','Không ưỡn lưng dưới ở đỉnh: lực đến từ hông.']},
   {id:'la8',name:'Seated cable row',sets:3,reps:'10–12',top:12,rest:'nghỉ 90 giây',yt:'seated cable row proper form',note:'Bài thêm cho lưng (ưu tiên lưng). Tập lúc chân đang nghỉ.',
-   how:['Ngồi thẳng lưng, gối hơi cong, chân đạp bàn đạp, tay cầm chữ V.','Kéo về bụng trên, khuỷu sát thân, ưỡn ngực, ép bả vai.','Thân giữ yên, không ngả ra sau lấy đà.','Duỗi tay chậm về trước, để bả vai trượt ra trước.']},
+   how:['Ngồi thẳng lưng, gối hơi cong, cả bàn chân đạp bàn đạp, tay cầm chữ V. Lấy và trả tay cầm bằng cách co gối, không cúi gập lưng.','Kéo về bụng trên, khuỷu sát thân, ưỡn ngực, ép bả vai.','Thân giữ yên, không ngả ra sau lấy đà.','Duỗi tay chậm về trước. Chỉ bả vai trượt ra trước, lưng dưới đứng yên.']},
   {id:'la3',name:'Seated leg curl',iso:true,sets:3,reps:'10–12',top:12,rest:'nghỉ 90 giây',yt:'seated leg curl proper form',
-   how:['Chỉnh tựa lưng để khớp gối thẳng trục xoay của máy, đệm đùi ép chặt.','Ngả người hơi về trước để đùi sau được giãn hơn.','Cuốn gót về dưới ghế hết biên độ, giữ 1 giây.','Thả về chậm 2–3 giây.']},
+   how:['Chỉnh tựa lưng để khớp gối thẳng trục xoay của máy, đệm đùi ép chặt.','Lưng dưới thẳng, mông áp sát tựa. Muốn giãn đùi sau hơn thì nghiêng nhẹ từ hông, không gù lưng.','Cuốn gót về dưới ghế hết biên độ, giữ 1 giây.','Thả về chậm 2–3 giây.']},
   {id:'la4',name:'Leg extension',iso:true,sets:2,reps:'12–15',top:15,rest:'nghỉ 60 giây',yt:'leg extension machine proper form',
-   how:['Khớp gối thẳng trục máy, đệm chân ngay trên cổ chân.','Duỗi gối tới gần thẳng, siết đùi trước 1 giây.','Hạ chậm 2–3 giây. Đau phía trước gối thì bỏ bớt phần cuối biên độ.']},
+   how:['Khớp gối thẳng trục máy, đệm chân ngay trên cổ chân. Lưng và mông áp sát tựa, tay nắm tay cầm.','Duỗi gối tới gần thẳng, siết đùi trước 1 giây.','Hạ chậm 2–3 giây. Đau phía trước gối thì chỉ làm từ 90° tới khoảng 45°.']},
   {id:'la5',name:'Standing calf raise',iso:true,sets:3,reps:'10–15',top:15,rest:'nghỉ 60 giây',yt:'standing calf raise proper form',
-   how:['Mũi chân trên bậc, gót thả tự do.','Hạ gót thấp nhất, dừng 1 giây cho bắp chân giãn.','Nhón lên cao nhất, giữ 1 giây. Không nhún nảy.']},
-  {id:'la6',name:'Plank chạm vai',core:true,sets:2,reps:'10/bên',top:10,rest:'nghỉ 45 giây',yt:'plank shoulder tap proper form',note:'Thay Pallof press vì phòng đông, khó có cáp trống. Vai trái đau quá 3/10 thì đổi sang bird dog giữ 3 giây mỗi lần.',
-   how:['Tư thế chống đẩy cao, hai tay ngay dưới vai, chân rộng hơn hông một chút. Chân càng rộng càng dễ.','Gồng bụng, siết mông, người thẳng từ đầu tới gót.','Nhấc một tay chạm vai bên kia thật chậm. Hông không được lắc hay xoay theo.','Đặt tay xuống rồi đổi bên. Mỗi bên 10 lần.']},
+   how:['Nửa trước bàn chân trên mép bậc, gót thả tự do.','Hạ gót thấp nhất, dừng 1 giây cho bắp chân giãn. Đau sát gót chân thì chỉ hạ tới ngang bậc.','Nhón lên cao nhất, giữ 1 giây. Không nhún nảy.']},
+  {id:'la6',name:'Plank chạm vai',core:true,sets:2,reps:'10/bên',top:10,rest:'nghỉ 45 giây',yt:'plank shoulder tap proper form',note:'Thay Pallof press vì phòng đông, khó có cáp trống. Vai đau quá 3/10 thì đổi sang dead bug.',
+   how:['Tư thế chống đẩy cao, hai tay ngay dưới vai, chân rộng hơn hông một chút. Chân càng rộng càng dễ.','Gồng bụng, siết mông, người thẳng từ đầu tới gót. Đẩy sàn ra xa, vai không sụp và không nhún lên tai.','Nhấc một tay chạm vai bên kia thật chậm. Hông không được lắc hay xoay theo.','Đặt tay xuống rồi đổi bên. Mỗi bên 10 lần. Vai mỏi thì chống tay lên ghế cho nhẹ bớt.']},
   {id:'la7',name:'Side plank',core:true,sets:2,reps:'30 giây/bên',top:30,rest:'nghỉ 45 giây',yt:'side plank proper form',note:'Ghi số giây vào ô rep, bỏ trống ô kg.',
-   how:['Khuỷu ngay dưới vai, người thẳng từ đầu đến chân.','Đẩy hông lên, không để võng. Thở đều.','Quá khó thì để gối chạm sàn.']}
+   how:['Khuỷu ngay dưới vai, người thẳng từ đầu đến chân, hai bàn chân chồng lên nhau. Ấn khuỷu xuống sàn, kéo vai xa tai.','Đẩy hông lên, không để võng. Thở đều.','Quá khó hoặc vai mỏi thì để gối chạm sàn, hoặc chia thành 3–5 lần × 10 giây.']}
  ]},
  UB:{name:'Upper B',sub:'Phì đại',plate:'yellow',ex:[
   {id:'ub1',name:'Incline DB press tay trung tính',sets:4,reps:'8–12',top:12,rest:'nghỉ 2 phút',main:true,yt:'neutral grip incline dumbbell press',note:'Hoặc incline machine press.',
-   how:['Ghế dốc 30°, lòng bàn tay hướng vào nhau.','Bả vai ép ra sau và xuống, ngực ưỡn nhẹ, chân đạp sàn.','Hạ 2–3 giây tới khi tạ ngang ngực, khuỷu luôn ở dưới tạ.','Đẩy lên và hơi chụm vào phía trên ngực. Không đập hai tạ vào nhau.']},
+   how:['Ghế dốc 30°, lòng bàn tay hướng vào nhau. Để tạ trên đùi, dùng đùi đẩy tạ lên khi ngả người.','Bả vai ép ra sau và xuống, ngực ưỡn nhẹ, chân đạp sàn.','Hạ 2–3 giây tới khi tạ ngang ngực, khuỷu mở khoảng 45–60° so với thân và luôn ở dưới tạ. Vai nhạy thì dừng khi cánh tay ngang thân.','Đẩy lên, hơi chụm vào phía trên ngực. Hết set đưa tạ về đùi rồi ngồi dậy, không thả tay sang hai bên.']},
   {id:'ub2',name:'1-arm DB row',sets:3,reps:'10–12/bên',top:12,rest:'nghỉ 90 giây',main:true,yt:'one arm dumbbell row proper form',note:'Tì ghế, tay trái trước.',
-   how:['Một tay và một gối tì ghế, lưng phẳng song song sàn.','Kéo tạ về phía hông (không kéo lên vai), khuỷu sát thân.','Siết lưng 1 giây ở đỉnh, không xoay người.','Hạ chậm, để vai được kéo giãn xuống dưới.']},
-  {id:'ub3',name:'Pull-up có hỗ trợ',sets:3,reps:'8–12',top:12,rest:'nghỉ 2 phút',yt:'assisted pull up machine form',note:'Hoặc lat pulldown tay rộng. Ô kg: ghi mức đỡ của máy.',
-   how:['Chọn mức đỡ để đạt đúng dải rep. Tay rộng hơn vai một chút.','Bắt đầu từ tay thẳng, kéo bả vai xuống trước, rồi kéo ngực lên về phía tay cầm.','Cằm qua tay cầm, không vươn cổ.','Xuống chậm 2–3 giây tới gần thẳng tay.']},
+   how:['Một tay và một gối tì ghế, lưng phẳng gần song song sàn, siết bụng. Nhặt và đặt tạ bằng cách gập gối.','Kéo tạ về phía hông (không kéo lên vai), khuỷu sát thân.','Siết lưng 1 giây khi khuỷu hơi qua thân, không xoay người.','Hạ chậm, để vai được kéo giãn xuống dưới.']},
+  {id:'ub3',name:'Pull-up có hỗ trợ',sets:3,reps:'8–12',top:12,rest:'nghỉ 2 phút',yt:'assisted pull up machine form',note:'Hoặc lat pulldown tay rộng hơn vai một chút, kéo xuống ngực trước mặt, không kéo sau gáy. Ô kg: ghi mức đỡ của máy.',
+   how:['Chọn mức đỡ để đạt đúng dải rep. Nắm chắc tay cầm rồi mới đặt từng gối lên đệm. Xong set thì đặt chân về bậc rồi mới rời đệm.','Tay rộng hơn vai một chút. Từ tay gần thẳng, kéo bả vai xuống trước, rồi kéo ngực lên về phía tay cầm.','Cằm qua tay cầm, không vươn cổ.','Xuống chậm 2–3 giây tới gần thẳng tay.']},
   {id:'ub10',name:'Pec deck fly',iso:true,sets:2,reps:'12–15',top:15,rest:'nghỉ 60 giây',yt:'pec deck machine fly proper form',note:'Biên độ vừa phải: mở tay tới khi tay ngang thân, không kéo ra sau thân.',
-   how:['Chỉnh ghế để tay cầm ngang ngực giữa. Lưng và đầu tựa đệm, bả vai ép ra sau.','Khuỷu hơi cong và giữ nguyên góc đó suốt bài.','Khép tay vào trước ngực, siết ngực 1 giây.','Mở ra chậm 2–3 giây, dừng khi tay ngang thân. Không mở quá sâu để tránh kéo căng vùng sụn sườn.']},
+   how:['Chỉnh ghế để tay cầm ngang ngực giữa. Lưng và đầu tựa đệm, bả vai ép ra sau.','Khuỷu hơi cong và giữ nguyên góc đó suốt bài.','Khép tay vào trước ngực, siết ngực 1 giây.','Mở ra chậm 2–3 giây, dừng khi tay ngang thân. Thấy căng ở vai trước hoặc thành ngực thì dừng sớm hơn, vẫn đau thì bỏ bài hôm đó.']},
   {id:'ub6',name:'Rear delt fly máy',iso:true,sets:2,reps:'15',top:15,rest:'nghỉ 60 giây',yt:'reverse pec deck rear delt fly',
    how:['Ngồi quay mặt vào đệm máy pec deck, tay cầm ngang vai.','Mở tay ra sau theo vòng cung, khuỷu hơi cong, tới khi tay ngang thân.','Không ép bả vai quá mạnh, để vai sau làm việc.','Về chậm.']},
   {id:'ub5',name:'Cable lateral raise 1 tay',iso:true,sets:4,reps:'12–20',top:20,rest:'nghỉ 60 giây',yt:'single arm cable lateral raise',note:'Tay trái trước.',
-   how:['Ròng rọc thấp nhất, đứng nghiêng, tay xa ròng rọc cầm tay cầm (dây chéo trước người).','Nâng tay sang ngang tới ngang vai, khuỷu hơi cong, dẫn bằng khuỷu.','Không nhún vai, không nghiêng người.','Hạ chậm 2–3 giây.']},
+   how:['Ròng rọc thấp nhất. Đứng quay hông về phía ròng rọc, tay xa ròng rọc cầm tay cầm (dây chéo trước người).','Nâng tay sang ngang và hơi về trước, khuỷu hơi cong, dừng ngang vai hoặc thấp hơn một chút.','Không nhún vai, không nghiêng người.','Hạ chậm 2–3 giây. Vai khó chịu thì dừng thấp hơn hoặc giảm tạ.']},
   {id:'ub7',name:'Incline DB curl',iso:true,sets:2,reps:'10–15',top:15,rest:'chuyển ngay sang bài sau',ss:'A',yt:'incline dumbbell curl proper form',
-   how:['Ghế dốc 45–60°, lưng tựa, tay buông thẳng phía sau thân.','Cuốn tạ lên, khuỷu không đưa ra trước.','Hạ hết biên độ trong 3 giây. Tư thế này kéo giãn bắp tay tốt.']},
+   how:['Ghế dốc khoảng 60°, lưng tựa, tay buông thẳng phía sau thân. Vai nhạy thì dựng 65–75°.','Cuốn tạ lên, xoay lòng bàn tay ngửa dần, khuỷu không đưa ra trước.','Hạ 3 giây tới gần thẳng tay, vai không nhô ra trước. Căng ở vai trước thì dựng ghế cao hơn.']},
   {id:'ub8',name:'Overhead cable triceps extension',iso:true,sets:2,reps:'10–15',top:15,rest:'nghỉ 60 giây rồi lặp lại cặp',ss:'A',yt:'overhead cable triceps extension rope',
-   how:['Quay lưng về ròng rọc, dây thừng sau đầu, người hơi nghiêng trước, chân trụ trước sau.','Khuỷu hướng về trước, gần đầu.','Duỗi tay ra trước và lên tới thẳng, siết 1 giây.','Về chậm để tay sau được giãn. Vai trái khó chịu thì đổi sang pushdown.']},
-  {id:'ub9',name:'Side-lying external rotation, tay trái',iso:true,sets:2,reps:'12–15',top:15,rest:'nghỉ 45 giây',yt:'side lying external rotation dumbbell',note:'Chỉ tay trái, tạ 2–4 kg.',
-   how:['Nằm nghiêng bên phải, tay trái gập 90°, khuỷu kẹp sát hông (kê khăn cuộn giữa khuỷu và thân).','Xoay cẳng tay lên trần, khuỷu không rời hông.','2 giây lên, 2 giây xuống.']}
+   how:['Ròng rọc ngang hông. Quay lưng lại, dây thừng sau đầu, người hơi nghiêng trước, chân trụ trước sau.','Siết bụng, không ưỡn lưng dưới. Khuỷu hướng về trước, gần đầu.','Duỗi tay ra trước và lên tới thẳng, siết 1 giây.','Về chậm để tay sau được giãn. Vai khó chịu thì đổi sang pushdown.']},
+  {id:'ub9',name:'Side-lying external rotation, tay trái',iso:true,sets:2,reps:'12–15',top:15,rest:'nghỉ 45 giây',yt:'side lying external rotation dumbbell',note:'Chỉ tay trái. Bắt đầu 1–2 kg, tăng 0,5–1 kg khi làm đủ 15 rep không đau.',
+   how:['Nằm nghiêng bên phải, đầu gối lên gối kê hoặc tay dưới. Khuỷu trái gập 90°, kẹp khăn cuộn giữa khuỷu và thân.','Xoay cẳng tay lên tới hết đoạn không đau, khuỷu không rời khăn, thân không ngả ra sau.','2 giây lên, 2 giây xuống.']}
  ]},
  LB:{name:'Lower B',sub:'Gập hông',plate:'green',ex:[
-  {id:'lb1',name:'45° back extension',sets:3,reps:'12',top:12,rest:'nghỉ 2 phút',main:true,yt:'45 degree back extension glute form',note:'Tạ người. Tuần sau chuyển sang RDL.',
-   how:['Đệm đặt ngay dưới xương hông để gập được ở hông.','Tay khoanh trước ngực. Hạ người bằng cách gập hông, lưng giữ thẳng.','Lên tới khi người thẳng hàng với chân, siết mông. Không ưỡn quá.'],
-   v:{from:'2026-11-16',name:'RDL đòn',reps:'6–10',top:10,rest:'nghỉ 2–3 phút',yt:'romanian deadlift proper form',note:'Bắt đầu 50 kg. Mỗi tuần +5 kg nếu lưng vẫn đau tối đa 2/10.',
-    how:['Lấy đòn từ rack, đứng thẳng. Chân rộng bằng hông, tay rộng bằng vai.','Gối hơi cong và giữ nguyên góc đó. Đẩy hông ra sau như đóng cửa bằng mông, đòn trượt sát đùi.','Hạ tới khi đùi sau căng mạnh (thường tới giữa ống quyển), lưng vẫn thẳng. Không cố chạm sàn.','Đẩy hông về trước để đứng lên, siết mông. Gồng bụng suốt rep, không giật.']}},
+  {id:'lb1',name:'45° back extension',sets:3,reps:'12',top:12,rest:'nghỉ 2 phút',main:true,yt:'45 degree back extension glute form',note:'Tạ người. Chuyển sang RDL khi làm đủ 12 rep mà lưng không đau hơn trong và sau buổi tập.',
+   how:['Đệm đặt ngay dưới xương hông để gập được ở hông.','Tay khoanh trước ngực. Hạ người bằng cách gập hông, lưng giữ thẳng. Dừng khi đùi sau căng hoặc lưng dưới bắt đầu cong.','Lên tới khi người thẳng hàng với chân, siết mông. Không ưỡn quá.'],
+   v:{from:'2026-11-16',name:'RDL đòn',reps:'6–10',top:10,rest:'nghỉ 2–3 phút',yt:'romanian deadlift proper form',note:'Bắt đầu 50 kg. Tăng 2,5 kg khi làm đủ rep ở mọi set, lưng giữ thẳng và sáng hôm sau lưng không khó chịu hơn. Đau lan xuống chân, tê hoặc yếu chân thì dừng và đi khám.',
+    how:['Lấy đòn từ rack, đứng thẳng. Chân rộng bằng hông, tay rộng bằng vai.','Gối hơi cong và gần như giữ nguyên góc đó. Đẩy hông ra sau như đóng cửa bằng mông, đòn trượt sát đùi.','Hạ tới khi đùi sau căng mạnh, thường tới ngang hoặc ngay dưới gối. Dừng ngay khi lưng dưới sắp cong. Không cố chạm sàn.','Đẩy hông về trước để đứng lên, siết mông. Gồng bụng suốt rep, không giật.']}},
   {id:'lb2',name:'Leg press',sets:3,reps:'10–12',top:12,rest:'nghỉ 2 phút',main:true,yt:'leg press proper form',
-   how:['Lưng và mông áp sát đệm. Chân rộng bằng vai, đặt giữa bàn đạp.','Hạ chậm tới khi gối khoảng 90°, sâu hơn nếu mông vẫn chưa nhấc khỏi đệm.','Đẩy bằng cả bàn chân, không khoá cứng gối ở trên.']},
+   how:['Lưng và mông áp sát đệm. Chân rộng bằng vai, đặt giữa bàn đạp. Đẩy chắc chân rồi mới mở chốt an toàn.','Hạ chậm tới khi gối khoảng 90°, sâu hơn nếu mông vẫn chưa nhấc khỏi đệm.','Đẩy bằng cả bàn chân, gót không nhấc, gối theo hướng mũi chân. Không khoá cứng gối, khoá chốt lại trước khi rời máy.']},
   {id:'lb3',name:'Bulgarian split squat',sets:3,reps:'8–10/chân',top:10,rest:'nghỉ 90 giây',yt:'bulgarian split squat proper form',
-   how:['Mu bàn chân sau đặt lên ghế, chân trước cách ghế khoảng một bước dài.','Người hơi nghiêng trước, hạ thẳng xuống tới khi gối sau gần chạm sàn.','Đẩy bằng cả bàn chân trước, gối trước đi theo hướng mũi chân.','Cầm tạ đơn hai tay, hoặc một tay vịn cột cho thăng bằng.']},
+   how:['Mu bàn chân sau gác lên ghế. Chân trước cách ghế vừa đủ để ở đáy, đùi của chân sau gần thẳng đứng và gót trước vẫn chạm sàn.','Gồng bụng, không ưỡn lưng dưới. Người hơi nghiêng trước, hạ thẳng xuống tới khi gối sau gần chạm sàn.','Đẩy bằng cả bàn chân trước, gối trước theo hướng mũi chân. Đau trước gối thì giảm tạ và xuống nông hơn.','Cầm tạ đơn hai tay, hoặc một tay vịn cột cho thăng bằng.']},
   {id:'lb4',name:'Lying leg curl',iso:true,sets:3,reps:'10–12',top:12,rest:'nghỉ 90 giây',yt:'lying leg curl proper form',
-   how:['Nằm sấp, gối ngay mép đệm, đệm chân trên gót.','Ép hông xuống đệm, không nhấc mông.','Cuốn gót về mông, giữ 1 giây, hạ 2–3 giây.']},
-  {id:'lb8',name:'Straight-arm pulldown',iso:true,sets:2,reps:'12–15',top:15,rest:'nghỉ 60 giây',yt:'straight arm cable pulldown proper form',note:'Bài xô không cần tay trước, không mỏi lưng dưới.',
-   how:['Ròng rọc cao, thanh thẳng hoặc dây thừng. Lùi 1–2 bước, người nghiêng trước khoảng 30°, tay gần thẳng.','Kéo thanh theo vòng cung xuống tới đùi, tay giữ gần thẳng.','Không gập khuỷu thành pushdown, không gù lưng.','Đưa lên chậm tới ngang đầu.']},
+   how:['Nằm sấp, xương bánh chè nằm ngoài mép đệm, đệm chân trên gót.','Gồng bụng nhẹ, ép hông xuống đệm, không nhấc mông.','Cuốn gót về mông, giữ 1 giây, hạ 2–3 giây.']},
+  {id:'lb8',name:'Straight-arm pulldown',iso:true,sets:2,reps:'12–15',top:15,rest:'nghỉ 60 giây',yt:'straight arm cable pulldown proper form',note:'Bài xô không cần tay trước, ít tải lưng dưới hơn bài kéo cúi người.',
+   how:['Ròng rọc cao, thanh thẳng hoặc dây thừng. Lùi 1–2 bước, người nghiêng trước khoảng 30°, tay gần thẳng, gồng bụng.','Kéo thanh theo vòng cung xuống tới đùi, tay giữ gần thẳng.','Không gập khuỷu thành pushdown, không gù lưng.','Đưa lên chậm tới ngang đầu. Vai khó chịu thì chỉ lên ngang ngực.']},
   {id:'lb5',name:'Seated calf raise',iso:true,sets:3,reps:'12–15',top:15,rest:'nghỉ 60 giây',yt:'seated calf raise proper form',
-   how:['Đệm ép trên đùi gần gối, mũi chân trên bậc.','Hạ gót thấp nhất, dừng 1 giây. Nhón cao nhất, giữ 1 giây.']},
+   how:['Đệm ép trên đùi gần gối, nửa trước bàn chân trên mép bậc.','Hạ gót thấp nhất, dừng 1 giây. Nhón cao, giữ 1 giây. Không nhún nảy, đau sát gót chân thì chỉ hạ tới ngang bậc.']},
   {id:'lb9',name:'Farmer carry',core:true,sets:3,reps:'30–40 m',top:40,rest:'nghỉ 90 giây',yt:'farmers walk dumbbell proper form',note:'Ô kg: tạ mỗi tay. Ô rep: số mét hoặc số giây.',
-   how:['Hai tay cầm tạ đơn nặng, bắt đầu khoảng 24–30 kg mỗi tay. Đứng thẳng, kéo vai xuống, gồng bụng.','Bước ngắn và đều, nhìn thẳng, không nghiêng người, không để tạ đập vào chân.','Đi 30–40 m hoặc 30–40 giây. Đặt tạ xuống bằng cách ngồi xuống, lưng thẳng.']},
+   how:['Tạ đặt hai bên chân. Hạ hông, lưng thẳng, gồng bụng rồi đứng lên. Mới tập thì tổng hai tay khoảng nửa cân nặng của bạn.','Kéo vai xuống. Bước ngắn và đều, nhìn thẳng, không nghiêng người, không để tạ đập vào chân.','Đi 30–40 m hoặc 30–40 giây. Đặt tạ xuống bằng cách ngồi xuống, lưng thẳng.']},
   {id:'lb6',name:'Dead bug',core:true,sets:2,reps:'8/bên',top:8,rest:'nghỉ 45 giây',yt:'dead bug exercise proper form',
-   how:['Nằm ngửa, tay thẳng lên trần, hông và gối gập 90°.','Ép lưng dưới xuống sàn suốt bài.','Từ từ duỗi tay trái và chân phải ra xa, thở ra, thu về rồi đổi bên.']},
+   how:['Nằm ngửa, tay thẳng lên trần, hông và gối gập 90°.','Gồng bụng, giữ lưng dưới yên và áp nhẹ xuống sàn.','Thở ra, từ từ duỗi tay trái và chân phải, chỉ duỗi tới mức lưng dưới vẫn áp sàn. Thu về rồi đổi bên.']},
   {id:'lb7',name:'McGill curl-up',core:true,sets:2,reps:'6 (giữ 8 giây)',top:6,rest:'nghỉ 45 giây',yt:'mcgill curl up',
-   how:['Nằm ngửa, một chân thẳng, một chân co. Hai tay đặt dưới lưng dưới để giữ đường cong tự nhiên.','Gồng bụng, nhấc đầu và vai lên vài cm như một khối, không gập cổ.','Giữ 8 giây rồi hạ. Đổi chân co giữa các set.']}
+   how:['Nằm ngửa, một chân thẳng, một chân co. Hai tay đặt dưới lưng dưới để giữ đường cong tự nhiên.','Gồng bụng, thở ra, nhấc đầu và vai lên vài cm như một khối, không gập cổ.','Giữ 8 giây, vẫn thở nhẹ, rồi hạ. Đổi chân co giữa các set.']}
  ]},
  FB:{name:'Full-body 40 phút',sub:'Tuần bận',plate:'grey',fixed:true,ex:[
   {id:'fb1',name:'Squat hoặc leg press',sets:3,reps:'6–10',top:10,rest:'nghỉ 2 phút',how:['Kỹ thuật như ở Lower A / Lower B.']},
@@ -1046,53 +1047,55 @@ $('plan-card').addEventListener('click',e=>{
 $('week-strip').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;setDay(b.dataset.day);renderToday();});
 
 /* ================= HÌNH CƠ ================= */
-/* img/anat/<khoá>-0.webp lúc đầu, -1 lúc cuối, -m dải 5 khung giữa. FIG: rộng, cao, khung của hình đầu, khung của hình cuối.
+/* img/anat/<khoá>-0.webp lúc đầu, -1 lúc cuối: hình tĩnh cho danh sách, và để dùng khi máy không vẽ được 3D.
+   FIG: rộng, cao, khung của hình đầu, khung của hình cuối. Hình động vẽ bằng stage3d.js từ model.bin.gz và motion.json.gz.
    Mô hình Écorché, CC BY-SA 4.0, xem img/anat/LICENSE.txt */
-const FIG={"la1":[655,840,[37,7,611,818],[7,253,611,581]],"la2":[740,527,[7,81,701,438],[6,8,726,511]],"la3":[696,840,[8,8,679,653],[233,8,454,825]],"la4":[711,840,[199,9,503,823],[10,9,692,774]],"la5":[296,840,[15,53,275,781],[4,6,275,828]],"la6":[740,376,[39,6,695,364],[50,6,684,364]],"la7":[740,275,[5,19,730,251],[5,4,730,266]],"la8":[740,718,[29,9,708,700],[9,26,728,683]],"lb1":[653,840,[70,324,572,508],[79,8,563,824]],"lb2":[740,464,[72,107,661,351],[11,6,722,452]],"lb3":[652,840,[20,7,625,825],[108,183,537,650]],"lb4":[740,550,[4,7,726,528],[4,7,580,528]],"lb6":[740,460,[38,6,650,448],[6,65,729,389]],"lb7":[740,308,[5,34,730,269],[5,5,730,298]],"lb8":[653,840,[28,0,601,807],[117,0,526,807]],"lb9":[337,840,[20,7,293,798],[7,7,323,805]],"ua1":[626,840,[9,9,611,822],[9,9,597,822]],"ua2":[424,840,[10,7,398,826],[7,7,309,826]],"ua3":[390,840,[35,0,337,833],[6,0,377,833]],"ua4":[514,840,[7,182,501,651],[7,7,501,826]],"ua5":[606,840,[156,72,417,735],[9,81,562,726]],"ua6":[740,596,[266,7,276,565],[8,7,706,565]],"ua7":[679,840,[129,10,501,797],[99,10,570,797]],"ua8":[469,840,[16,0,423,807],[110,0,329,807]],"ub1":[612,840,[7,131,597,702],[7,11,597,822]],"ub10":[695,840,[7,9,681,823],[128,15,383,817]],"ub2":[740,714,[7,7,717,700],[7,7,641,700]],"ub3":[413,840,[8,62,397,773],[8,5,397,612]],"ub5":[740,720,[9,9,428,682],[9,9,722,682]],"ub6":[740,707,[225,7,323,693],[7,7,722,693]],"ub7":[740,738,[8,8,723,722],[8,8,723,722]],"ub8":[425,840,[91,168,334,639],[8,22,417,785]],"ub9":[740,519,[29,126,703,385],[29,8,703,503]],"rdl":[655,840,[143,7,505,826],[7,169,513,664]],"sca":[581,840,[10,8,563,824],[9,8,564,824]]};
-const MU={chest:'ngực',fd:'vai trước',sd:'vai giữa',rd:'vai sau',tri:'tay sau',bi:'tay trước',fore:'cẳng tay',lat:'xô',mid:'lưng giữa',low:'lưng dưới',rc:'chóp xoay',trap:'cầu vai',quad:'đùi trước',ham:'đùi sau',glute:'mông',add:'đùi trong',calf:'bắp chân',abs:'bụng',obl:'liên sườn'};
-const MN={chest:'Pectoralis major',fd:'Deltoid, phần trước',sd:'Deltoid, phần giữa',rd:'Deltoid, phần sau',tri:'Triceps brachii',bi:'Biceps brachii',fore:'Các cơ gấp ngón và cổ tay',lat:'Latissimus dorsi, teres major',mid:'Trapezius phần giữa, rhomboid',low:'Erector spinae',rc:'Infraspinatus, teres minor',trap:'Trapezius phần trên',quad:'Rectus femoris và ba cơ vastus',ham:'Biceps femoris, semitendinosus, semimembranosus',glute:'Gluteus maximus',add:'Adductor magnus, adductor longus',calf:'Gastrocnemius, soleus',abs:'Rectus abdominis',obl:'External oblique'};
-const MX={'ua7.fore':'Brachialis, brachioradialis','ub7.fore':'Brachialis, brachioradialis','ub1.chest':'Pectoralis major, nhiều ở phần đòn','sca.calf':'Soleus là chính, gastrocnemius phụ'};
+const FIG={"la1":[638,840,[5,5,628,830],[5,257,628,578]],"ub1":[718,840,[4,228,708,607],[4,5,708,830]],"la2":[740,507,[3,48,731,441],[3,5,731,484]],"la8":[740,813,[7,7,730,785],[7,7,730,785]],"la3":[663,840,[7,6,649,828],[203,6,453,828]],"la4":[656,840,[197,6,453,828],[6,6,644,828]],"la5":[567,840,[127,11,420,829],[124,12,423,828]],"la6":[740,478,[5,6,730,469],[7,5,729,469]],"la7":[740,297,[2,30,736,265],[2,0,736,295]],"lb1":[740,809,[76,271,659,533],[94,5,641,799]],"lb2":[740,539,[3,58,734,471],[3,3,734,526]],"lb3":[579,840,[14,5,560,830],[32,209,542,626]],"lb4":[740,568,[5,52,730,511],[5,5,577,558]],"lb6":[740,368,[1,1,738,366],[1,1,738,366]],"lb7":[740,219,[2,2,736,215],[2,2,736,215]],"lb9":[368,840,[5,12,356,825],[17,12,333,821]],"rdl":[565,840,[5,5,535,832],[6,208,534,630]],"sca":[667,840,[6,7,654,826],[6,7,654,826]],"ua1":[575,840,[7,7,561,814],[7,7,561,814]],"bp":[740,720,[3,85,729,631],[3,3,733,713]],"ua2":[526,840,[16,7,500,826],[6,7,510,826]],"ua3":[314,840,[8,0,303,840],[3,0,308,840]],"ua4":[439,840,[19,11,419,829],[19,11,419,829]],"ua6":[740,610,[251,6,339,597],[5,6,718,597]],"ua7":[740,819,[128,9,603,799],[64,9,603,799]],"ua5":[588,840,[153,16,435,812],[7,0,546,828]],"ua8":[388,840,[17,0,364,828],[76,0,305,828]],"ub10":[606,840,[9,9,593,827],[86,9,458,827]],"ub6":[676,840,[184,9,359,826],[5,9,666,826]],"ub5":[646,840,[4,14,527,822],[4,14,637,822]],"ub2":[740,790,[13,5,721,771],[53,5,681,771]],"ub3":[452,840,[4,55,441,785],[4,3,441,837]],"ub7":[740,799,[5,6,728,786],[5,6,728,786]],"ub8":[487,840,[158,127,329,710],[89,11,398,826]],"ub9":[740,374,[2,45,736,327],[2,0,736,372]],"lb8":[552,840,[25,0,517,830],[159,0,387,830]]};
+const MU={chest:'ngực',fd:'vai trước',sd:'vai giữa',rd:'vai sau',tri:'tay sau',bi:'tay trước',fore:'cẳng tay',lat:'xô',mid:'lưng giữa',low:'lưng dưới',rc:'chóp xoay',trap:'cầu vai',quad:'đùi trước',ham:'đùi sau',glute:'mông',add:'đùi trong',calf:'bắp chân',abs:'bụng',obl:'liên sườn',gas:'bắp chân',sol:'bắp chân sâu',ssp:'cơ trên gai',gmed:'mông giữa'};
+const MN={chest:'Pectoralis major',fd:'Deltoid, phần trước',sd:'Deltoid, phần giữa',rd:'Deltoid, phần sau',tri:'Triceps brachii',bi:'Biceps brachii',fore:'Các cơ gấp ngón và cổ tay',lat:'Latissimus dorsi, teres major',mid:'Trapezius phần giữa, rhomboid',low:'Erector spinae',rc:'Infraspinatus, teres minor',trap:'Trapezius phần trên',quad:'Rectus femoris và ba cơ vastus',ham:'Biceps femoris, semitendinosus, semimembranosus',glute:'Gluteus maximus',add:'Adductor magnus, adductor longus',calf:'Gastrocnemius, soleus',abs:'Rectus abdominis',obl:'External oblique',gas:'Gastrocnemius',sol:'Soleus',ssp:'Supraspinatus',gmed:'Gluteus medius'};
+const MX={'ua7.fore':'Brachialis, brachioradialis','ub7.fore':'Brachialis, brachioradialis','ub1.chest':'Pectoralis major, nhiều ở phần đòn','la2.quad':'Ba cơ vastus'};
 /* nhóm cơ chính, nhóm cơ phụ, một câu giải thích */
 const X={
 ua1:[['chest'],['fd','tri'],'Khép cánh tay về trước ngực là việc của cơ ngực. Khuỷu duỗi nên tay sau phụ.'],
 ua2:[['lat','mid'],['rd','bi'],'Kéo khuỷu về sau là xô, kéo bả vai lại là lưng giữa. Đệm đỡ ngực nên lưng dưới được nghỉ.'],
-ua3:[['lat'],['mid','bi'],'Kéo cánh tay từ trên xuống sát thân là động tác chính của xô.'],
+ua3:[['lat'],['mid','bi','rd'],'Kéo cánh tay từ trên xuống sát thân là động tác chính của xô.'],
 ua4:[['fd'],['sd','tri'],'Đẩy lên trên đầu dùng vai trước nhiều nhất, tay sau phụ ở nửa trên.'],
-ua6:[['sd'],[],'Đưa tay sang ngang chỉ có vai giữa làm chính.'],
-ua7:[['bi'],['fore'],'Gập khuỷu, lòng bàn tay ngửa: bắp tay trước làm chính.'],
-ua5:[['rd'],['rc','mid'],'Kéo tay ra sau và xoay ngoài: vai sau chính, chóp xoay giữ khớp vai.'],
-ua8:[['tri'],[],'Chỉ có khuỷu duỗi, nên chỉ tay sau làm việc.'],
+ua6:[['sd'],['fd','ssp','trap'],'Vai giữa làm chính. Vai trước và cơ trên gai phụ nâng tay, cầu vai xoay bả vai.'],
+ua7:[['bi'],['fore'],'Gập khuỷu, lòng bàn tay ngửa một phần: bắp tay trước và cơ cánh tay cùng làm.'],
+ua5:[['rd'],['rc','mid'],'Kéo tay ra sau là vai sau, xoay ngoài là chóp xoay, lưng giữa kéo bả vai lại.'],
+ua8:[['tri'],[],'Duỗi khuỷu là việc của tay sau. Vai và lưng chỉ giữ cánh tay đứng yên.'],
 la1:[['quad'],['glute','add','low'],'Gối và hông cùng duỗi dưới tải. Lưng dưới gồng để giữ thân.'],
-la2:[['glute'],['ham'],'Duỗi hông lúc gối đang gập, nên mông gánh gần hết.'],
-la8:[['lat','mid'],['rd','bi'],'Khuỷu sát thân thì xô nhiều, siết bả vai thì lưng giữa nhiều.'],
-la3:[['ham'],[],'Gập gối khi hông đang gập, đùi sau được kéo dài.'],
+la2:[['glute'],['ham','quad','low'],'Duỗi hông lúc gối đang gập: mông làm chính, đùi sau và đùi trước phụ, lưng dưới gồng để giữ thân.'],
+la8:[['lat','mid'],['rd','bi'],'Xô và lưng giữa cùng kéo, bả vai trượt ra trước rồi khép lại mỗi rep.'],
+la3:[['ham'],['gas'],'Gập gối khi hông đang gập, đùi sau được kéo dài.'],
 la4:[['quad'],[],'Chỉ duỗi gối, đùi trước làm một mình.'],
-la5:[['calf'],[],'Nhón gót khi gối thẳng.'],
-la6:[['abs'],['obl'],'Bụng giữ thân không võng, liên sườn chống xoay khi nhấc tay.'],
-la7:[['obl'],['abs'],'Giữ hông không rớt xuống bên dưới.'],
+la5:[['gas','sol'],[],'Nhón gót khi gối thẳng: cả hai lớp bắp chân cùng làm.'],
+la6:[['abs','obl'],[],'Bụng giữ thân không võng, liên sườn chống xoay khi nhấc tay.'],
+la7:[['obl','gmed'],['abs'],'Liên sườn, mông giữa và cơ vuông thắt lưng nằm sâu ở bên dưới giữ hông không rớt xuống.'],
 lb1:[['glute','ham'],['low'],'Gập và duỗi ở hông: mông và đùi sau kéo thân lên, lưng dưới chỉ giữ thẳng.'],
 lb2:[['quad'],['glute'],'Đẩy bằng cả bàn chân, gối duỗi là chính.'],
-lb3:[['quad'],['glute'],'Một chân gánh gần hết, thấy ngay bên nào yếu hơn.'],
-lb4:[['ham'],[],'Gập gối khi hông thẳng.'],
-lb8:[['lat'],[],'Khuỷu không gập nên tay trước không kéo phụ, xô làm một mình.'],
-lb9:[['fore'],['trap','abs'],'Tay giữ tạ, cầu vai giữ vai không tụt, bụng giữ người thẳng.'],
-lb6:[['abs'],['obl'],'Bụng ép lưng dưới xuống sàn khi tay chân duỗi ra.'],
+lb3:[['quad','glute'],['ham'],'Một chân gánh gần hết: đùi trước và mông cùng làm chính.'],
+lb4:[['ham'],['gas'],'Gập gối khi hông thẳng.'],
+lb8:[['lat'],['rd','tri'],'Khuỷu không gập nên tay trước không kéo phụ. Xô làm chính, vai sau và tay sau phụ.'],
+lb9:[['fore'],['trap','obl','low'],'Tay giữ tạ, cầu vai giữ vai không tụt, liên sườn và lưng dưới giữ người thẳng.'],
+lb6:[['abs'],['obl'],'Bụng giữ lưng dưới không ưỡn khi tay chân duỗi ra.'],
 lb7:[['abs'],['obl'],'Bụng gồng mà cột sống gần như không gập.'],
 ub1:[['chest'],['fd','tri'],'Ghế dốc 30° đưa thêm việc cho phần ngực trên và vai trước.'],
 ub2:[['lat','mid'],['rd','bi'],'Kéo tạ về phía hông thì xô nhiều hơn kéo lên vai.'],
-ub3:[['lat'],['mid','bi'],'Cùng động tác với pulldown, nhưng cả người di chuyển.'],
+ub3:[['lat'],['mid','bi','rd'],'Cùng động tác với pulldown, nhưng cả người di chuyển.'],
 ub10:[['chest'],['fd'],'Chỉ khép tay, khuỷu giữ nguyên, nên tay sau không phụ được.'],
-ub6:[['rd'],['mid'],'Mở tay ra sau ngang vai.'],
-ub5:[['sd'],[],'Cáp giữ tải đều cả đoạn nâng.'],
+ub6:[['rd'],['rc','mid'],'Mở tay ngang ra sau là việc của vai sau, chóp xoay và lưng giữa phụ.'],
+ub5:[['sd'],['fd','ssp','trap'],'Vai giữa làm chính. Cáp giữ tải ở đoạn đầu tốt hơn tạ đơn, nặng nhất ở khoảng giữa.'],
 ub7:[['bi'],['fore'],'Tay nằm sau thân nên bắp tay trước được kéo dài.'],
 ub8:[['tri'],[],'Tay đưa qua đầu kéo dài đầu dài của tay sau.'],
-ub9:[['rc'],[],'Xoay cánh tay ra ngoài, tạ nhẹ, dành cho vai trái.'],
+ub9:[['rc'],[],'Xoay cánh tay ra ngoài với tạ nhẹ là việc của cơ dưới gai và cơ tròn bé.'],
 rdl:[['ham','glute'],['low'],'Gập và duỗi ở hông với gối gần như đứng yên: đùi sau được kéo dài dưới tải, lưng dưới chỉ giữ thẳng.'],
-sca:[['calf'],[],'Nhón gót khi gối gập: việc dồn về soleus, phần bắp chân nằm sâu.']};
+sca:[['sol'],['gas'],'Nhón gót khi gối gập: việc dồn về soleus, phần bắp chân nằm sâu.'],
+bp:[['chest'],['fd','tri'],'Khép cánh tay về trước ngực là việc của cơ ngực. Khuỷu duỗi nên tay sau phụ.']};
 /* khung dùng trong danh sách: 0 lúc đầu, 1 lúc cuối; kèm ghi chú nếu hình khác máy thật */
-const V={ua1:[0],ua2:[1,'Hình vẽ với ghế dốc và tạ đơn. Máy của bạn đi cùng đường kéo này.'],ua3:[0],ua4:[1],ua6:[1],ua7:[0],ua5:[1],ua8:[1],la1:[1],la2:[1,'Dĩa tạ phía gần được vẽ trong suốt để thấy mông.'],la8:[0],la3:[1],la4:[1],la5:[1],la6:[0],la7:[1],lb1:[1],lb2:[1],lb3:[1],lb4:[0],lb8:[0],lb9:[1],lb6:[1],lb7:[1],ub1:[0],ub2:[0],ub3:[0],ub10:[0],ub6:[1],ub5:[1],ub7:[0],ub8:[1],ub9:[1],rdl:[1],sca:[1]};
+const V={ua1:[0],ua2:[1],ua3:[0],ua4:[1],ua6:[1],ua7:[0],ua5:[1],ua8:[1],la1:[1],la2:[1,'Dĩa tạ phía gần được vẽ trong suốt để thấy mông.'],la8:[0],la3:[1],la4:[1],la5:[1],la6:[0],la7:[1],lb1:[1],lb2:[1],lb3:[1],lb4:[0],lb8:[0],lb9:[1],lb6:[1],lb7:[1],ub1:[0],ub2:[0],ub3:[0],ub10:[0],ub6:[1],ub5:[1],ub7:[0],ub8:[1],ub9:[1],rdl:[1],sca:[1],bp:[0]};
 /* đoạn chuyển động của từng bước: 0 đứng ở đầu, 1 đứng ở cuối, > chiều làm, < chiều về, ~ cả động tác */
-const STP={ua1:'00><',ua2:'0>1<',ua3:'0>~<',ua4:'00><',ua6:'0>1<',ua7:'0>~<',ua5:'0>1~',ua8:'0>~<',la1:'00><',la2:'00>1',la8:'0>~<',la3:'00><',la4:'0><',la5:'0<>',la6:'00><',la7:'1>1',lb1:'1<>',lb2:'1<>',lb3:'0><~',lb4:'00~',lb8:'0>~<',lb9:'0~~',lb6:'00~',lb7:'0>1',ub1:'11<>',ub2:'0>1<',ub3:'0>1<',ub10:'00><',ub6:'0>~<',ub5:'0>~<',ub7:'0><',ub8:'00><',ub9:'0>~',rdl:'0>1<',sca:'0>'},PN={'0':'Tư thế đầu','1':'Giữ ở cuối','>':'Chiều làm','<':'Chiều về','~':'Cả động tác'};
+const STP={ua1:'00><',ua2:'0>1<',ua3:'0>~<',ua4:'00><',ua6:'0>1<',ua7:'0>~<',ua5:'0>1~',ua8:'0>~<',la1:'00><',la2:'00>1',la8:'0>~<',la3:'00><',la4:'0><',la5:'0<>',la6:'00><',la7:'1>1',lb1:'1<>',lb2:'1<>',lb3:'0><~',lb4:'00~',lb8:'0>~<',lb9:'0~~',lb6:'00~',lb7:'0>1',ub1:'11<>',ub2:'0>1<',ub3:'0>1<',ub10:'00><',ub6:'0>~<',ub5:'0>~<',ub7:'0><',ub8:'00><',ub9:'0>~',rdl:'0>1<',sca:'0>',bp:'11<>'},PN={'0':'Tư thế đầu','1':'Giữ ở cuối','>':'Chiều làm','<':'Chiều về','~':'Cả động tác'};
 /* hình của bài: bài đổi biến thể thì đổi hình theo */
 const SAME={fb1:'la1',fb2:'ua1',fb3:'ua2',fb4:'rdl',fb5:'ua6'};
 const useV=(ex0,ds)=>{const t=targetOf(ex0.id,ds);return !!(ex0.v&&ds>=ex0.v.from&&!(t&&t.base));};
@@ -1107,18 +1110,47 @@ const thumb=(k,ar,alt)=>{const n=V[k]?V[k][0]:1,b=FIG[k][2+n];return plate(ar,al
 const pairFig=(k,alt)=>{const g=FIG[k],ar=Math.min(1.9,Math.max(.62,g[0]/g[1]));return '<span class="duo2">'+[0,1].map(n=>plate(ar,alt+(n?', lúc cuối':', lúc đầu'),boxIn(g[0]/g[1],ar),layer(k,n))).join('')+'</span>';};
 const musTxt=k=>cap1(X[k][0].map(m=>MU[m]).join(', '));
 const mName=(k,m)=>MX[k+'.'+m]||MN[m];
-/* chuyển động: nghỉ ở hai đầu, chiều làm nhanh hơn chiều về */
-let exId=null,stepI=null,t0=0,lastF=-1,rafOn=false;
+/* ---- chuyển động ----
+   Vị trí p đi từ 0 (lúc đầu) tới 1 (lúc cuối). Mỗi bài có nhịp T riêng: [đi 0 tới 1, giữ, về 0, giữ], tính bằng giây.
+   alt 1: mỗi rep đổi bên. alt 2: đi bộ, mỗi bước lật gương. Một canvas dùng chung cho mọi bài. */
+let exId=null,stepI=null,curK=null,bpOn=false,t0=0,last3=null,rafOn=false,seen3=true;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-const ez=x=>x*x*(3-2*x),go1=(t,a,d,b)=>{t%=a+d+b;return t<a?0:t<a+d?ez((t-a)/d):1;},loopF=t=>{t%=4300;return t<800?0:t<1700?ez((t-800)/900):t<2600?1:t<4100?1-ez((t-2600)/1500):0;};
-function phaseNow(){const ex0=exId&&exById(exId);if(!ex0||stepI==null)return '~';return (STP[figKey(ex0,curDate)]||'')[stepI]||'~';}
+const ease=(x,a=.3,b=.4)=>{/* vận tốc tăng dần, đi đều, rồi hãm lại */const V=1/(1-a/2-b/2),q=u=>u*u*u-u*u*u*u/2;return x<=0?0:x>=1?1:x<a?V*a*q(x/a):x>1-b?1-V*b*q((1-x)/b):V*(a/2+x-a);};
+function segAt(m,ph,t){
+ const T=m.T,h=Math.min(3,T[1]);
+ if(ph==='0')return[0,0];if(ph==='1')return[1,0];
+ if(still.matches)return[ph==='<'?0:1,0];
+ if(ph==='>'||ph==='<'){const d=T[ph==='>'?0:2]||T[0],u=ease((t%(d+1.4)-.5)/d);return[ph==='>'?u:1-u,0];}
+ if(m.alt===2){const u=t/T[0];return[u%1,Math.floor(u)%2];}
+ const S=T[0]+h+T[2]+T[3],n=Math.floor(t/S),f=m.alt?n%2:0;t-=n*S;
+ return[t<T[0]?ease(t/T[0]):t<T[0]+h?1:t<S-T[3]?1-ease((t-T[0]-h)/T[2]):0,f];
+}
+/* tải mô hình một lần. Không vẽ được 3D (máy cũ, chưa tải kịp) thì đổi qua lại hai hình tĩnh */
+let G3=null,wait3=null,cv3=null;
+function load3(){
+ if(G3||wait3||typeof Stage3D==='undefined'||typeof DecompressionStream==='undefined')return;
+ wait3=(async()=>{
+  const[m,j]=await Promise.all(['model.bin.gz','motion.json.gz'].map(f=>Stage3D.gunz('img/anat/'+f))),q=JSON.parse(new TextDecoder().decode(j));
+  cv3=document.createElement('canvas');cv3.addEventListener('webglcontextlost',()=>{G3=null;cv3.remove();cv3=null;last3=null;setTimeout(load3,400);});
+  G3=Stage3D.create(cv3,Stage3D.decode(m),q.x,q.meta);last3=null;
+ })().catch(()=>{}).finally(()=>{wait3=null;});
+}
+const IDLE={T:[1.2,.8,2.2,.8]};
+function phaseNow(){return stepI==null?'~':(STP[curK]||'')[stepI]||'~';}
 function frame(t){
  if(!exId||$('v-buoi-tap').hidden){rafOn=false;return;}
- const p=phaseNow(),u=Math.max(0,t-t0),f=p==='0'?0:p==='1'?6:still.matches?(p==='<'?0:6):Math.round((p==='>'?go1(u,500,1100,1000):p==='<'?1-go1(u,500,1900,900):loopF(u))*6);
- if(f!==lastF){document.querySelectorAll('.mv').forEach(m=>{m.dataset.f=f;m.querySelector('.km').style.backgroundPosition=Math.max(0,Math.min(4,f-1))*25+'% 0';});lastF=f;}
+ const mv=document.querySelector('.mv');
+ if(mv&&seen3){
+  const on=!!(G3&&(G3.key===curK||G3.set(curK))),[p,f]=segAt(on?G3.m:IDLE,phaseNow(),Math.max(0,t-t0)/1000);
+  if(on){const b=mv.firstElementChild;if(cv3.parentNode!==b){b.append(cv3);last3=null;}
+   const k=Math.min(2.5,devicePixelRatio||1),w=Math.round(cv3.clientWidth*k),h=Math.round(cv3.clientHeight*k),c=[curK,p,f,w,h].join();
+   if(w&&c!==last3){if(cv3.width!==w||cv3.height!==h){cv3.width=w;cv3.height=h;}G3.draw(p,{flip:f});last3=c;}mv.classList.add('on');}
+  else{mv.classList.remove('on');const q=p>.5?'1':'0';if(mv.dataset.f!==q)mv.dataset.f=q;}
+ }
  requestAnimationFrame(frame);
 }
-function play(){t0=performance.now();lastF=-1;if(!rafOn){rafOn=true;requestAnimationFrame(frame);}}
+const eye3='IntersectionObserver' in window?new IntersectionObserver(e=>{seen3=e[e.length-1].isIntersecting;}):null;
+function play(){t0=performance.now();last3=null;seen3=true;if(eye3){eye3.disconnect();const m=document.querySelector('.mv');if(m)eye3.observe(m);}load3();if(!rafOn){rafOn=true;requestAnimationFrame(frame);}}
 
 /* ================= BUỔI TẬP ================= */
 const dayTxt=ds=>(ds===TODAY?'Hôm nay':DOWL[parse(ds).getDay()]+' '+dm(ds));
@@ -1172,20 +1204,22 @@ function renderSession(){
  painAdvice();
 }
 function renderEx(){
- const L=PROGRAM[curType].ex,i=L.findIndex(e=>e.id===exId),e0=L[i],o=exInfo(e0),ex=o.ex,last=o.last,rows=Math.max(o.n,o.logged.length),k=figKey(e0,curDate),g=FIG[k],hw=stepsOf(e0,curDate),ar=Math.min(2.4,Math.max(.74,g[0]/g[1])),x=X[k],vn=V[k]&&V[k][1],bench=k==='ua1'&&useV(e0,curDate);
+ const L=PROGRAM[curType].ex,i=L.findIndex(e=>e.id===exId),e0=L[i],o=exInfo(e0),ex=o.ex,last=o.last,rows=Math.max(o.n,o.logged.length),k0=figKey(e0,curDate),bench=k0==='ua1'&&useV(e0,curDate),k=bench&&bpOn?'bp':k0,g=FIG[k],hw=k==='bp'?ex.how:stepsOf(e0,curDate),ar=Math.min(2.4,Math.max(.74,g[0]/g[1])),x=X[k],vn=V[k]&&V[k][1];curK=k;
  if(stepI!=null&&stepI>=hw.length)stepI=null;
  let hint='';
  if(!ex.target&&last&&last.sets.length&&!softLower(o.ph,curType)&&o.prog.fixed!==true){const allTop=last.sets.every(s=>num(s[1])>=ex.top);const kgs=last.sets.map(s=>s[0]);const same=kgs.every(q=>q&&q===kgs[0]);
   if(allTop&&same) hint='<p class="hint">Lần trước đạt đỉnh dải ở mọi set → hôm nay tăng tạ.</p>';}
  const phTag=(STP[k]||'')[stepI];
  let h='<a class="back" href="#buoi-tap">Về '+esc(chipLabel(curType))+'</a><div class="hd" style="padding-top:2px"><h1>'+esc(ex.name)+'</h1></div>';
- h+='<div class="mvb"><div style="max-width:min(100%,calc(46vh*'+ar.toFixed(3)+'))">'+plate(ar,ex.name+', từ lúc đầu tới lúc cuối',boxIn(g[0]/g[1],ar),layer(k,0)+layer(k,1)+'<i class="km" style="background-image:url('+src(k,'m')+')"></i>','mv')+'</div></div>';
+ if(bench)h+='<div class="sb" role="group" aria-label="Chọn cách tập">'+['Máy ép ngực','Bench đòn'].map((q,j)=>'<button data-bp="'+j+'" aria-pressed="'+(bpOn===!!j)+'">'+q+'</button>').join('')+'</div>';
+ h+='<div class="mvb"><div style="max-width:min(100%,calc(46vh*'+ar.toFixed(3)+'))">'+plate(ar,ex.name+', từ lúc đầu tới lúc cuối',boxIn(g[0]/g[1],ar),layer(k,0)+layer(k,1),'mv')+'</div></div>';
  h+='<div class="sb" role="group" aria-label="Xem từng bước"><button data-st="" aria-pressed="'+(stepI==null)+'">Cả bài</button>'+hw.map((q,j)=>'<button data-st="'+j+'" aria-pressed="'+(stepI===j)+'" aria-label="Bước '+(j+1)+'">'+(j+1)+'</button>').join('')+'</div>';
  if(stepI!=null)h+='<p class="one" aria-live="polite"><small>'+(PN[phTag]||PN['~'])+'</small>'+esc(hw[stepI])+'</p>';
  h+='<section class="log"'+(stepI==null?' style="border-top:0"':'')+'><div class="big num"><span><b>'+o.n+'</b> set</span><span><b>'+esc(String(ex.reps).split(/[\/ (]/)[0])+'</b> '+(/giây|m$/.test(ex.reps)?esc(ex.reps.replace(/^[\d–]+ ?/,'')):'rep'+(/\//.test(ex.reps)?' mỗi bên':''))+'</span>'+(ex.target&&!ex.target.txt?'<span><b>'+esc(ex.target.kg)+'</b> kg</span>':'')+'</div>';
  if(ex.target&&ex.target.txt)h+='<p>'+esc(ex.target.txt)+'</p>';
  h+='<p class="small muted">'+(o.rr?'RIR '+esc(o.rr)+', tức RPE '+RPE(o.rr):'Chậm, kiểm soát')+'. '+esc(cap1(ex.rest))+(ex.ss?'. Superset '+ex.ss:'')+'.</p>';
  if(ex.note) h+='<p class="note">'+esc(ex.note)+'</p>';
+ if(k==='bp'&&e0.v.note!==ex.note) h+='<p class="note">'+esc(e0.v.note)+'</p>';
  if(last) h+='<p class="last num"><span class="muted">Lần trước, '+dm(last.date)+':</span> <b>'+esc(last.sets.map(fmtSet).join(' · '))+'</b></p>';
  h+=hint+'<div class="sets">';
  for(let j=0;j<rows;j++){const s=o.logged[j]||['',''];const p1=last&&last.sets[j]?last.sets[j]:(last&&last.sets.length?last.sets[last.sets.length-1]:['kg','rep']);const isOk=!!o.ok[j];
@@ -1193,21 +1227,20 @@ function renderEx(){
  h+='</div>';
  const ln=lastNote(ex.id,curDate); if(ln) h+='<p class="lastnote">Ghi chú lần trước ('+dm(ln.date)+'): '+esc(ln.note)+'</p>';
  h+='<div class="field exnote"><label for="en-'+ex.id+'">Ghi chú bài</label><textarea id="en-'+ex.id+'" data-exnote="'+ex.id+'" rows="1" placeholder="Nấc ghế, máy, cảm giác, đau, đổi bài…">'+esc((o.sess.exNote&&o.sess.exNote[ex.id])||'')+'</textarea></div></section>';
- h+='<h2>Cách tập'+(bench?' trên máy':'')+'</h2><ol class="hows">'+hw.map((q,j)=>'<li><button data-st="'+j+'"><b>'+(j+1)+'</b><span>'+esc(q)+'</span></button></li>').join('')+'</ol>';
+ h+='<h2>Cách tập'+(bench?bpOn?' với đòn':' trên máy':'')+'</h2><ol class="hows">'+hw.map((q,j)=>'<li><button data-st="'+j+'"><b>'+(j+1)+'</b><span>'+esc(q)+'</span></button></li>').join('')+'</ol>';
  h+='<h2>Cơ làm việc</h2><div class="ml">'+x[0].map(m=>'<i></i><span>'+cap1(MU[m])+'<small>'+mName(k,m)+'</small></span>').join('')+x[1].map(m=>'<i class="q"></i><span>'+cap1(MU[m])+'<small>'+mName(k,m)+'</small></span>').join('')+'<span></span><span class="muted">'+x[2]+(vn?' '+vn:'')+'</span></div>';
  const hf=ex.target&&ex.target.howFrom,hx=hf?exById(hf):null;
- h+=howBlock(hx||ex,!hx&&useV(e0,curDate),bench);
+ h+=howBlock(hx||ex,!hx&&useV(e0,curDate));
  h+='<div class="nx">'+(L[i-1]?'<a href="#buoi-tap/'+L[i-1].id+'">'+esc(variant(L[i-1],curDate).name)+'</a>':'<span></span>')+(L[i+1]?'<a href="#buoi-tap/'+L[i+1].id+'">'+esc(variant(L[i+1],curDate).name)+'</a>':'')+'</div>'+CREDIT;
  $('tap-ex').innerHTML=h;play();
 }
-const CREDIT='<p class="cr">Mô hình giải phẫu: <a href="https://github.com/Charleeh/ecorche" target="_blank" rel="noopener">Écorché</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, dựa trên BodyParts3D, © The Database Center for Life Science, CC BY 4.0, và Z-Anatomy của Gauthier Kervyn, CC BY-SA 4.0. Tư thế, màu và dụng cụ là dựng thêm, hình giữ cùng giấy phép CC BY-SA 4.0.</p>';
-function howBlock(ex,useVar,bench){
+const CREDIT='<p class="cr">Mô hình giải phẫu: <a href="https://github.com/Charleeh/ecorche" target="_blank" rel="noopener">Écorché</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, dựa trên BodyParts3D, © The Database Center for Life Science, CC BY 4.0, và Z-Anatomy của Gauthier Kervyn, CC BY-SA 4.0. Mô hình đã rút gọn để chạy mượt. Tư thế, chuyển động, màu và dụng cụ là dựng thêm, hình giữ cùng giấy phép CC BY-SA 4.0.</p>';
+function howBlock(ex,useVar){
  const key=(useVar&&MACH[ex.id+'v'])?ex.id+'v':ex.id; const mk=MACH[key]; const ph=PHOTO[key];
  if(!mk&&!ex.yt) return '';
  let s='<details class="card"><summary>Máy nào, xem video</summary><div class="stack">';
  if(ph) s+='<figure class="photo"><img src="img/'+ph.f+'" alt="'+esc(mk?mk.n:ex.name)+'" loading="lazy" width="'+ph.w+'" height="'+ph.h+'"><figcaption>Ảnh: '+esc(ph.a)+' · '+esc(ph.l)+' · <a href="'+ph.p+'" target="_blank" rel="noopener">'+ph.s+'</a></figcaption></figure>';
  if(mk) s+='<dl class="mk"><dt>Dụng cụ</dt><dd>'+esc(mk.n)+'</dd>'+(mk.id?'<dt>Nhận diện</dt><dd>'+esc(mk.id)+'</dd>':'')+(mk.no?'<dt>Đừng nhầm</dt><dd>'+esc(mk.no)+'</dd>':'')+(mk.alt?'<dt>Thay thế</dt><dd>'+esc(mk.alt)+'</dd>':'')+'</dl>';
- if(bench) s+='<p><b>Nếu tập bench đòn</b></p><ul class="small">'+ex.how.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
  s+='<div class="links">';
  if(mk&&mk.more) mk.more.forEach(m=>{s+='<a href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(m[1])+'" target="_blank" rel="noopener">'+esc(m[0])+'</a>';});
  if(mk&&mk.gq) s+='<a href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(mk.gq)+'" target="_blank" rel="noopener">'+(ph?'Thêm ảnh máy':'Xem ảnh máy')+'</a>';
@@ -1215,12 +1248,13 @@ function howBlock(ex,useVar,bench){
  return s+'</div></div></details>';
 }
 /* tải sẵn hình để ra phòng tập mất mạng vẫn xem được: buổi đang mở trước, rồi tới các buổi còn lại */
-const IMG_CACHE='sotap-img-1';
+const IMG_CACHE='sotap-img-2';
 let pre=false;
 async function prefetch(){
  if(pre||!('caches' in window)||location.protocol!=='https:')return;pre=true;
  try{const c=await caches.open(IMG_CACHE),P=PROGRAM[curType],a=(P?P.ex.map(e=>figKey(e,curDate)):[]).concat(Object.keys(FIG));
-  for(const k of new Set(a))for(const n of[0,1,'m']){const u=src(k,n);if(!(await c.match(u)))await c.add(u);}
+  const u=['img/anat/model.bin.gz','img/anat/motion.json.gz'];for(const k of new Set(a))u.push(src(k,0),src(k,1));
+  for(const q of u)if(!(await c.match(q)))await c.add(q);
  }catch(e){pre=false;}
 }
 
@@ -1277,6 +1311,7 @@ const onLog=e=>{
 $('session').addEventListener('input',onLog);$('tap-ex').addEventListener('input',onLog);
 
 $('tap-ex').addEventListener('click',e=>{
+ const bq=e.target.closest('[data-bp]');if(bq){bpOn=bq.dataset.bp==='1';stepI=null;const y=scrollY;renderEx();scrollTo(0,y);return;}
  const q=e.target.closest('[data-st]'); if(q){const far=q.closest('.hows');stepI=q.dataset.st===''?null:+q.dataset.st;const y=scrollY;renderEx();if(far)$('tap-ex').querySelector('.mvb').scrollIntoView({block:'start'});else scrollTo(0,y);return;}
  const b=e.target.closest('[data-ok]'); if(!b) return;
  const s=ensureSess(); const a=s.ok[b.dataset.ok]||(s.ok[b.dataset.ok]=[]); const i=+b.dataset.i; a[i]=!a[i]; save();
@@ -1490,6 +1525,7 @@ $('cal').addEventListener('click',openDay);
 $('phase-table').innerHTML=PHASES.map(p=>'<tr class="'+(TODAY>=p.from&&TODAY<=p.to?'now':'')+'"><td class="n">'+p.wk+'<br><span class="xs muted" style="font-family:var(--f-body)">'+dm(p.from)+'–'+dm(p.to)+'</span></td><td>'+esc(p.name)+'</td><td>'+esc(p.setTxt)+'</td><td class="n">'+p.rir+'</td><td class="n">'+p.rirI+'</td></tr>').join('');
 $('guide').innerHTML=GUIDE;
 const CHANGELOG=[
+ ['01/01/2027','Hình cơ giờ chuyển động 3D liên tục theo nhịp tập thật cho 35 bài và bench đòn, thay cho 7 khung ảnh. Dáng tập, nhóm cơ và lời hướng dẫn được đối chiếu với nguồn, có AI soát lại (không phải coach có chứng chỉ). Đổi mức tạ: RDL tăng 2,5 kg khi làm đủ rep và lưng ổn vào sáng hôm sau, thay cho +5 kg mỗi tuần (ACSM 2009, tăng 2–10% khi đã làm đủ rep). Farmer carry mới tập thì tổng hai tay khoảng nửa cân nặng (NSCA Coach). External rotation bắt đầu 1–2 kg (NSCA TSAC Report 80). RDL hạ tới ngang hoặc ngay dưới gối (NSCA, Lee et al. 2018). Incline curl dùng ghế khoảng 60°. Plank chạm vai mà vai đau thì đổi sang dead bug. Bài, set và rep của chương trình không đổi.'],
  ['01/01/2027','Giao diện mới, thêm phần ăn trong ngày và hình cơ cho từng bài. Giờ ăn đổi theo thực tế: bắt đầu từ 12h, ăn tối trước khi tập, sau tập ăn nhẹ 2 trứng và 1 ly sữa. Mức cả ngày giữ nguyên: ngày tập khoảng 2.200 kcal, 150–170 g đạm. Tổng đạm cả ngày quan trọng hơn giờ ăn (Schoenfeld et al. 2013); đạm trước khi ngủ vẫn được dùng để xây cơ sau buổi tập tối (Trommelen & van Loon 2016). Ngày nghỉ bỏ chuối bữa xế như khung cũ, còn khoảng 2.000 kcal. Số liệu thực phẩm lấy từ USDA FoodData Central. Chương trình tập không đổi.'],
  ['30/12/2026','W53: Lower B chuyển sang T6 1/1, Upper B (tuỳ chọn) sang T7 2/1 theo lịch cá nhân; T4 và T5 nghỉ tạ. Bài, set và mức tạ giữ nguyên; tổng số set cả tuần không đổi thì đổi ngày tập gần như không ảnh hưởng mức tăng cơ (suy ra từ Schoenfeld et al. 2019).'],
  ['30/12/2026','W53: dời Lower B từ T5 31/12 sang T4 30/12, T5 nghỉ tạ, vì tối 31/12 bận. Bài, set và mức tạ giữ nguyên; tổng số set cả tuần không đổi thì đổi ngày tập gần như không ảnh hưởng mức tăng cơ (suy ra từ Schoenfeld et al. 2019). Sáng 31/12 vẫn cân, đo và chụp ảnh.'],
@@ -1711,7 +1747,7 @@ function route(){
  if(v==='buoi-tap'){
   MEMO={};
   if(sub&&!(PROGRAM[curType]&&PROGRAM[curType].ex.some(e=>e.id===sub))){const k=Object.keys(PROGRAM).find(q=>PROGRAM[q].ex.some(e=>e.id===sub));if(k)curType=k;}
-  exId=sub&&PROGRAM[curType]&&PROGRAM[curType].ex.some(e=>e.id===sub)?sub:null;stepI=null;
+  exId=sub&&PROGRAM[curType]&&PROGRAM[curType].ex.some(e=>e.id===sub)?sub:null;stepI=null;bpOn=false;
   $('tap-list').hidden=!!exId;$('tap-ex').hidden=!exId;
   if(exId)renderEx();else{$('tap-ex').innerHTML='';$('tap-cr').innerHTML=CREDIT;renderTap();if(fromEx)y=tapY;}
  } else exId=null;
