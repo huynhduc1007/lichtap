@@ -10,6 +10,7 @@ Repo này là **Sổ Tập** (https://huynhduc1007.github.io/lichtap/): sổ t�
 - Lịch race và các ngày đặc biệt nằm trong object `PLAN` (theo ngày), giai đoạn trong `PHASES`, bài tập trong `PROGRAM`. Mọi thay đổi chương trình hoặc dinh dưỡng phải thêm một dòng vào `CHANGELOG`, kèm lý do và nguồn (tác giả + năm).
 - Trước khi mở PR: kiểm tra cú pháp JS và mở app ở khung 390 px, cả nền sáng lẫn tối, không có lỗi console.
 - Bốn mục: Hôm nay, Buổi tập, Tiến triển, Quy đổi. Lịch mở từ Buổi tập, Race mở từ Tiến triển. Link cũ `#check-in` và `#an-uong` vẫn chạy (`ALIAS`).
+- Chụp món: nút giữa thanh dưới là ô chọn ảnh có `capture`, bấm là mở máy ảnh. Món chụp là một mục trong `food.ex` có thêm `it` (từng món), `ph` (mã ảnh), `ai`, `u`, `rp`. Ảnh nằm trong IndexedDB `so-tap-anh` của máy, không vào bản sao lưu. `READER` là địa chỉ dịch vụ đọc ảnh, trống thì nhập tay; không để khoá nào trong repo.
 - Ăn trong ngày nằm ở trường `food` (theo ngày); kế hoạch bữa ở `MEALS`, số liệu thực phẩm ở `FD`, `CK`, `OUT`.
 - Hình cơ ở `img/anat/` (CC BY-SA 4.0, giữ dòng ghi nguồn trong app). Bài mới cần thêm vào `FIG`, `X`, `V`, `STP`; số ký tự trong `STP` phải bằng số bước của `how`.
 - Repo công khai: không đưa cân nặng, số đo, món đã ăn hay ảnh của Duc vào code hoặc PR.
