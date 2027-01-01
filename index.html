@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sổ Tập">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/icon-2027-180.png">
+<link rel="icon" href="img/icon-2027-192.png">
 <title>Sổ Tập</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -578,7 +578,7 @@ nav.tabs a{height:var(--nav-h);display:grid;place-items:center;text-decoration:n
     <div class="stack">
       <p class="small muted">Dữ liệu chỉ nằm trên trình duyệt của máy này. Mở bằng máy hoặc trình duyệt khác sẽ không thấy. Nên tải file sao lưu mỗi tuần.</p>
       <div class="row">
-        <button class="btn ghost sm" id="bk-file">Tải file sao lưu (.json)</button>
+        <button class="btn ghost sm" id="bk-file">Lưu file sao lưu (.json)</button>
         <button class="btn ghost sm" id="bk-copy">Sao chép bản sao lưu</button>
         <label class="btn ghost sm" style="cursor:pointer">Mở file sao lưu<input type="file" id="bk-open" accept=".json,application/json" hidden></label>
       </div>
@@ -1672,7 +1672,18 @@ function copyText(text,fb,okMsg){
 }
 $('ci-copy').addEventListener('click',()=>copyText(buildReport(),$('ci-fallback'),'Đã sao chép. Dán vào chat với PT.'));
 $('bk-copy').addEventListener('click',()=>copyText(JSON.stringify(S),$('bk-text'),'Đã sao chép bản sao lưu.'));
-$('bk-file').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='so-tap-'+TODAY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);S.lastBackup=TODAY;save();bkInfo();});
+/* App mở từ màn hình chính iPhone: link tải file dễ mở ra trang trống không có nút quay lại, nên đưa file qua bảng Chia sẻ (Lưu vào Tệp). Trình duyệt thường vẫn tải như cũ. */
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+$('bk-file').addEventListener('click',()=>{
+ const name='so-tap-'+TODAY+'.json',txt=JSON.stringify(S,null,1),ok=()=>{S.lastBackup=TODAY;save();bkInfo();};
+ if(isApp()){
+  let f=null;try{f=new File([txt],name,{type:'application/json'});}catch(e){}
+  const no=()=>toast('Máy không cho lưu file ở đây. Bấm "Sao chép bản sao lưu" rồi dán vào Ghi chú.');
+  if(!f||!navigator.canShare||!navigator.canShare({files:[f]})){no();return;}
+  navigator.share({files:[f]}).then(ok,e=>{if(!e||e.name!=='AbortError')no();});return;
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);ok();
+});
 $('bk-open').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('bk-text').value=String(rd.result);toast('Đã đọc file. Bấm "Khôi phục" để ghi đè.');};rd.readAsText(f);});
 function bkInfo(){const n=Object.keys(S.sessions).length+Object.keys(S.runs).length;$('bk-info').textContent='Đang lưu '+n+' buổi, '+Object.keys(S.weights).length+' ngày cân.'+(S.lastBackup?' Sao lưu file gần nhất: '+dm(S.lastBackup)+'.':' Chưa tải file sao lưu lần nào.');}
 let armed=false;
