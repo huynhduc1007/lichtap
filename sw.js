@@ -4,8 +4,8 @@
    Đổi nội dung một ảnh thì đổi tên file, hoặc tăng IMG ở đây và IMG_CACHE trong index.html.
    Chỉ đọc đúng kho của bản đang chạy, để lúc mất mạng không lấy nhầm trang của bản cũ.
    Dữ liệu người dùng vẫn ở localStorage, không đi qua đây. */
-const C='sotap-v3', IMG='sotap-img-1';
-const CORE=['./','index.html','manifest.webmanifest','img/icon-192.png'];
+const C='sotap-v4', IMG='sotap-img-1';
+const CORE=['./','index.html','manifest.webmanifest','img/icon-2027-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==IMG).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{

@@ -1,0 +1,6 @@
+Biểu tượng app (img/icon-2027-*.png)
+
+Tranh nét mực dựng từ mô hình giải phẫu Écorché (https://github.com/Charleeh/ecorche), giấy phép CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Mô hình đó dựa trên BodyParts3D, © The Database Center for Life
+Science, CC BY 4.0, và Z-Anatomy của Gauthier Kervyn, CC BY-SA 4.0.
+Đã thay đổi: đặt tư thế, tô đỏ cơ xô, chuyển thành nét mực, lấy đối xứng. Hình giữ giấy phép CC BY-SA 4.0.

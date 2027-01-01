@@ -14,3 +14,4 @@ Repo này là **Sổ Tập** (https://huynhduc1007.github.io/lichtap/): sổ t�
 - Hình cơ ở `img/anat/` (CC BY-SA 4.0, giữ dòng ghi nguồn trong app). Bài mới cần thêm vào `FIG`, `X`, `V`, `STP`; số ký tự trong `STP` phải bằng số bước của `how`.
 - Repo công khai: không đưa cân nặng, số đo, món đã ăn hay ảnh của Duc vào code hoặc PR.
 - `sw.js` lưu đệm cho dùng offline. Khi đổi danh sách file cốt lõi thì tăng tên cache.
+- Biểu tượng app là `img/icon-2027-*.png`. Đổi hình thì đổi tên file, vì iPhone giữ biểu tượng cũ của app đã thêm. Nút sao lưu dùng bảng Chia sẻ khi mở từ màn hình chính, đừng đổi lại thành link tải.
