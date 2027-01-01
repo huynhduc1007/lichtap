@@ -1,11 +1,13 @@
-Hình cơ trong thư mục này (img/anat/*.webp)
+Hình cơ và mô hình trong thư mục này (img/anat/*.webp, model.bin.gz, motion.json.gz)
 
 Dựng từ mô hình giải phẫu Écorché (https://github.com/Charleeh/ecorche), giấy phép CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/). Mô hình đó dựa trên:
 - BodyParts3D, © The Database Center for Life Science, CC BY 4.0
 - Z-Anatomy của Gauthier Kervyn, CC BY-SA 4.0
 
-Đã thay đổi so với bản gốc: đặt tư thế, tô màu nhóm cơ, thêm dụng cụ tập, xuất thành hình phẳng.
-Các hình này giữ cùng giấy phép CC BY-SA 4.0. Giấy phép này chỉ áp dụng cho hình trong thư mục, không áp dụng cho mã nguồn của app.
+Đã thay đổi so với bản gốc: rút gọn lưới còn khoảng 130.000 tam giác, gắn khớp để cử động, đặt tư thế và chuyển động,
+tô màu nhóm cơ, thêm dụng cụ tập, xuất hình tĩnh.
+Các file này giữ cùng giấy phép CC BY-SA 4.0. Giấy phép này chỉ áp dụng cho file trong thư mục, không áp dụng cho mã nguồn của app.
 
-Tên file: <bài>-0.webp lúc đầu, <bài>-1.webp lúc cuối, <bài>-m.webp dải 5 khung ở giữa.
+<bài>-0.webp lúc đầu, <bài>-1.webp lúc cuối: hình tĩnh cho danh sách và cho máy không vẽ được 3D.
+model.bin.gz: lưới, màu và trọng số theo khớp. motion.json.gz: góc 28 khớp ở 21 mốc, dụng cụ, góc nhìn và nhịp của từng bài.

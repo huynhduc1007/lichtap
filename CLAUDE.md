@@ -11,7 +11,7 @@ Repo này là **Sổ Tập** (https://huynhduc1007.github.io/lichtap/): sổ t�
 - Trước khi mở PR: kiểm tra cú pháp JS và mở app ở khung 390 px, cả nền sáng lẫn tối, không có lỗi console.
 - Bốn mục: Hôm nay, Buổi tập, Tiến triển, Quy đổi. Lịch mở từ Buổi tập, Race mở từ Tiến triển. Link cũ `#check-in` và `#an-uong` vẫn chạy (`ALIAS`).
 - Ăn trong ngày nằm ở trường `food` (theo ngày); kế hoạch bữa ở `MEALS`, số liệu thực phẩm ở `FD`, `CK`, `OUT`.
-- Hình cơ ở `img/anat/` (CC BY-SA 4.0, giữ dòng ghi nguồn trong app). Bài mới cần thêm vào `FIG`, `X`, `V`, `STP`; số ký tự trong `STP` phải bằng số bước của `how`.
+- Hình cơ ở `img/anat/` (CC BY-SA 4.0, giữ dòng ghi nguồn trong app). Hình động vẽ bằng `stage3d.js` từ `model.bin.gz` và `motion.json.gz` (máy không vẽ được 3D thì dùng hai hình tĩnh `-0`, `-1`). Đổi mô hình hay chuyển động thì tăng cả `C` và `IMG` trong `sw.js`, và `IMG_CACHE` trong `index.html`. Bài mới cần thêm vào `motion.json.gz`, `FIG`, `X`, `V`, `STP`; số ký tự trong `STP` phải bằng số bước của `how`.
 - Repo công khai: không đưa cân nặng, số đo, món đã ăn hay ảnh của Duc vào code hoặc PR.
 - `sw.js` lưu đệm cho dùng offline. Khi đổi danh sách file cốt lõi thì tăng tên cache.
 - Biểu tượng app là `img/icon-2027-*.png`. Đổi hình thì đổi tên file, vì iPhone giữ biểu tượng cũ của app đã thêm. Nút sao lưu dùng bảng Chia sẻ khi mở từ màn hình chính, đừng đổi lại thành link tải.
