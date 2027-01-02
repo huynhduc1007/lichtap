@@ -124,7 +124,7 @@ textarea{resize:vertical;min-height:56px}
 .exg{list-style:none;padding:0;gap:0;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .exg>li{border-bottom:1px solid var(--line);min-width:0}.exg>li:nth-child(odd){border-right:1px solid var(--line)}.exg>li.w{grid-column:1/-1;border-right:0}
 .exg a{display:flex;flex-direction:column;height:100%;padding:0 0 14px;color:inherit;text-decoration:none}.exg .fg{background:var(--fig);padding:14px 14px 8px}.exg .tx{padding:8px 16px 0;margin-top:auto;display:grid;gap:2px}
-.exg .t{font-weight:500;line-height:1.25}.exg .r{color:var(--muted);font-size:15px;line-height:1.35}.exg .mu{color:var(--red);font-size:15px;line-height:1.35}.exg .r.ok{color:var(--ok)}
+.exg .t{font-weight:500;line-height:1.25}.exg .r{color:var(--muted);font-size:15px;line-height:1.35}.exg .mu{color:var(--red);font-size:15px;line-height:1.35}.exg .r.ok{color:var(--ok)}.exg .r.bad{color:var(--bad)}#set-miss{color:var(--fg2)}#set-miss .lk{display:flex}
 .mvb{background:var(--fig);border-top:1px solid var(--line);padding:16px 18px 12px}.mvb>div{margin:0 auto}
 .sb{display:flex;border-block:1px solid var(--line)}.sb button{flex:1;height:50px;text-align:center;color:var(--muted);font-size:17px;box-shadow:inset 1px 0 var(--line)}.sb button:first-child{flex:1.5;box-shadow:none}.sb button[aria-pressed=true]{color:var(--bg);background:var(--fg)}
 .one{padding:16px 18px;min-height:112px;font-size:18px;line-height:1.4}.one small{display:block;font-size:14px;color:var(--red);margin-bottom:4px}
@@ -860,7 +860,7 @@ const TARGETS={
   ex:{
    la1:{kg:'60',sets:3,reps:'6–8',note:'Lưng còn ê thì dùng hack squat.'},la2:{kg:'50',sets:3,reps:'8–10'},la8:{kg:'45',sets:3,reps:'10–12'},la3:{kg:'60',sets:3,reps:'10–12'},la4:{kg:'60',sets:2,reps:'12–15'},la5:{kg:'70',sets:3,reps:'10–15'},
    ua1:{kg:'72',sets:4,reps:'7',note:'72 kg là mức của máy chest press. Dừng khi khuỷu ngang thân.'},ua2:{kg:'20',sets:3,reps:'9–10'},ua3:{kg:'45',sets:3,reps:'10'},ua4:{kg:'30',sets:3,reps:'10–12'},ua6:{kg:'6',sets:4,reps:'12'},ua7:{kg:'20',sets:2,reps:'10'},ua5:{kg:'20',sets:3,reps:'15'},ua8:{kg:'40',sets:2,reps:'10–12'},
-   lb1:{base:true,kg:'0',txt:'Tạ người',sets:3,reps:'12',note:'Tuần này tập bài này thay RDL.'},lb2:{kg:'80',sets:3,reps:'10–12'},lb3:{kg:'0–10',txt:'Set 1 tạ người · set 2 cầm 5–10 kg mỗi tay',sets:2,reps:'8/chân',note:'Chân trái trước, RIR 3. Hết giờ thì bỏ farmer carry, đừng bỏ bài này.'},lb4:{kg:'30',sets:3,reps:'10–12'},lb8:{kg:'32,5',sets:2,reps:'12'},lb5:{name:'Standing calf raise',howFrom:'la5',kg:'70',sets:3,reps:'12–15',note:'Phòng không có máy ngồi nên tập máy đứng.'},lb9:{kg:'20',txt:'20 kg mỗi tay',sets:3,reps:'40 m'},
+   lb1:{base:true,kg:'0',txt:'Tạ người',sets:3,reps:'12',note:'Tuần này tập bài này thay RDL.'},lb2:{kg:'80',sets:3,reps:'10–12'},lb3:{kg:'0–10',kgs:['0','5–10'],txt:'Set 1 tạ người · set 2 cầm 5–10 kg mỗi tay',sets:2,reps:'8/chân',note:'Chân trái trước, RIR 3. Hết giờ thì bỏ farmer carry, đừng bỏ bài này.'},lb4:{kg:'30',sets:3,reps:'10–12'},lb8:{kg:'32,5',sets:2,reps:'12'},lb5:{name:'Standing calf raise',howFrom:'la5',kg:'70',sets:3,reps:'12–15',note:'Phòng không có máy ngồi nên tập máy đứng.'},lb9:{kg:'20',txt:'20 kg mỗi tay',sets:3,reps:'40 m'},
    ub1:{kg:'17,5',sets:4,reps:'12',note:'Đủ 12 rep cả 4 set thì buổi sau lên 20 kg.'},ub2:{kg:'22,5',sets:3,reps:'10/bên'},ub3:{kg:'50',txt:'Mức đỡ 50 kg (lần trước 55)',sets:3,reps:'8–10'},ub10:{kg:'37,5',sets:2,reps:'13–15'},ub6:{kg:'32,5',sets:2,reps:'15',note:'Hạ tạ để đủ 15 rep, lưng và cầu vai không làm thay.'},ub5:{kg:'10',sets:4,reps:'14–15'},ub7:{kg:'7,5',sets:2,reps:'12'},ub8:{kg:'35',sets:2,reps:'12'},ub9:{kg:'3',sets:2,reps:'13–15'}
   }
  }
@@ -1171,13 +1171,43 @@ function play(){t0=performance.now();last3=null;seen3=true;if(eye3){eye3.disconn
 
 /* ================= BUỔI TẬP ================= */
 const dayTxt=ds=>(ds===TODAY?'Hôm nay':DOWL[parse(ds).getDay()]+' '+dm(ds));
+/* số gợi ý của set j, luôn khớp với mục tiêu ghi ở trên: rep theo mục tiêu, tạ theo mức PT giao, không có thì theo lần trước.
+   Bench đòn không có mức giao riêng, và khi app vừa nhắc tăng tạ thì để trống cho gõ. */
+const repOf=ex=>String(ex.reps).split(/[\/ (]/)[0];
+const topHit=o=>!o.ex.target&&!!o.last&&!softLower(o.ph,curType)&&o.prog.fixed!==true&&o.last.sets.every(s=>num(s[1])>=o.ex.top)&&!!o.last.sets[0][0]&&o.last.sets.every(s=>s[0]===o.last.sets[0][0]);
+function sugOf(o,j,bar){
+ const T=o.ex.target,L=o.last&&o.last.sets,l=L&&(L[j]||L[L.length-1]);
+ return [bar||topHit(o)?'':T?(T.kgs?T.kgs[Math.min(j,T.kgs.length-1)]:T.kg):l&&l[0]||'',repOf(o.ex)];
+}
+const one=v=>/^\d+([.,]\d+)?$/.test(v);
+/* ô tạ được để trống ở bài core và bài tạ người */
+const noKg=ex=>ex.core||/^Tạ người/.test(ex.note||'');
+const lack=(o,j)=>{const q=o.logged[j]||['',''];return !!o.ok[j]&&(!q[1]||(!q[0]&&!noKg(o.ex)));};
+/* set đã tick mà ô còn trống thì lần sau không có số để nhớ: nói rõ, và cho điền theo mục tiêu nếu mục tiêu là một số */
+function missH(o,bar){
+ const m=[];for(let j=0;j<Math.max(o.n,o.ok.length);j++)if(lack(o,j))m.push(j);if(!m.length)return '';
+ const s=sugOf(o,m[0],bar),same=m.every(j=>sugOf(o,j,bar)[0]===s[0]),can=one(s[1])&&(one(s[0])||noKg(o.ex));
+ return 'Set '+m.map(j=>j+1).join(', ')+' đã tick mà còn ô trống, app chưa lưu đủ số.'+(can&&same?' <button class="lk" data-fill>Điền '+(one(s[0])?esc(s[0])+' × ':'')+esc(s[1])+'</button>':'');
+}
+/* chép số gợi ý vào ô còn trống. Mục tiêu là khoảng (10–12) thì không đoán, để bạn gõ. sess.au nhớ set nào do app điền */
+function fillSet(o,s,j,bar){
+ const id=o.ex.id,g=sugOf(o,j,bar),a=s.ex[id]||(s.ex[id]=[]),q=a[j]||(a[j]=['','']),f=[0,1].filter(i=>!q[i]&&one(g[i]));
+ if(f.length===0)return;f.forEach(i=>{q[i]=g[i];});s.au=s.au||{};(s.au[id]=s.au[id]||{})[j]=f;
+}
+function unfill(s,id,j){const f=s.au&&s.au[id]&&s.au[id][j];if(!f)return;const q=s.ex[id]&&s.ex[id][j];if(q)f.forEach(i=>{q[i]='';});delete s.au[id][j];}
+const exOf=()=>exInfo(PROGRAM[curType].ex.find(e=>e.id===exId)),isBar=()=>curK==='bp';
+const syncMiss=()=>{const m=$('set-miss');if(m&&exId){m.innerHTML=missH(exOf(),isBar());m.hidden=!m.innerHTML;}};
+function syncSets(){
+ const o=exOf();$('tap-ex').querySelectorAll('input[data-ex]').forEach(i=>{const s=o.logged[+i.dataset.i],v=s&&s[+i.dataset.f]||'';if(i.value!==v)i.value=v;});
+ syncMiss();
+}
 function exInfo(ex0){
  const prog=PROGRAM[curType],ph=phaseFor(curDate),sess=S.sessions[curDate+'|'+curType]||{},ex=variant(ex0,curDate),n=setsFor(ex,ph,prog,curType);
  const logged=(sess.ex&&sess.ex[ex.id])||[],ok=(sess.ok&&sess.ok[ex.id])||[],last=lastLog(ex.id,curDate),tw=TARGETS[monday(curDate)];
  const rr=ex.core?null:(ex.target&&tw&&tw.rir[curType])||rirFor(ex,ph,curType);
  const done=Math.max(logged.filter(s=>s&&s[0]&&s[1]).length,ok.filter(Boolean).length);
  const load=ex.target?(ex.target.txt||ex.target.kg+' kg'):last&&last.sets[0]&&last.sets[0][0]?last.sets[0][0]+' kg lần trước':'';
- return {prog,ph,sess,ex,n,logged,ok,last,rr,done,load};
+ const o={prog,ph,sess,ex,n,logged,ok,last,rr,done,load};o.miss=ok.filter((v,j)=>lack(o,j)).length;return o;
 }
 function renderTap(){
  const d=parse(curDate),P=PROGRAM[curType],ph=phaseFor(curDate);
@@ -1201,7 +1231,7 @@ function renderSession(){
  const prog=PROGRAM[curType],ph=phaseFor(curDate),sess=S.sessions[curDate+'|'+curType]||{},L=prog.ex;
  let h='<div class="card" style="border-top:0;gap:6px"><p class="small">'+esc(prog.sub)+(prog.fixed?'':'. '+esc(ph.name)+', '+esc(ph.setTxt[0].toLowerCase()+ph.setTxt.slice(1)))+(softLower(ph,curType)?'. <b>Giữ mức tạ, không tăng.</b>':'')+'</p></div>';
  h+='<ul class="exg">'+L.map((e0,i)=>{const o=exInfo(e0),k=figKey(e0,curDate),first=i===0,wide=first||(i===L.length-1&&i%2===1);
-  return '<li class="'+(wide?'w':'')+'"><a href="#buoi-tap/'+e0.id+'"><span class="fg">'+(first?pairFig(k,o.ex.name):thumb(k,wide?2:1,o.ex.name+': '+musTxt(k)))+'</span><span class="tx"><span class="t">'+esc(o.ex.name)+'</span><span class="r num">'+o.n+' × '+esc(o.ex.reps)+(o.load?', '+esc(o.load):'')+'</span><span class="mu">'+musTxt(k)+(o.ex.ss?'<span class="muted">, superset '+o.ex.ss+'</span>':'')+'</span>'+(o.done?'<span class="r ok num">'+(o.done>=o.n?'Xong '+o.done+' set':'Đã ghi '+o.done+' trên '+o.n+' set')+'</span>':'')+'</span></a></li>';}).join('')+'</ul>';
+  return '<li class="'+(wide?'w':'')+'"><a href="#buoi-tap/'+e0.id+'"><span class="fg">'+(first?pairFig(k,o.ex.name):thumb(k,wide?2:1,o.ex.name+': '+musTxt(k)))+'</span><span class="tx"><span class="t">'+esc(o.ex.name)+'</span><span class="r num">'+o.n+' × '+esc(o.ex.reps)+(o.load?', '+esc(o.load):'')+'</span><span class="mu">'+musTxt(k)+(o.ex.ss?'<span class="muted">, superset '+o.ex.ss+'</span>':'')+'</span>'+(o.miss?'<span class="r bad num">'+o.miss+' set đã tick, chưa đủ số</span>':o.done?'<span class="r ok num">'+(o.done>=o.n?'Xong '+o.done+' set':'Đã ghi '+o.done+' trên '+o.n+' set')+'</span>':'')+'</span></a></li>';}).join('')+'</ul>';
  h+='<details class="card" style="border-top:0"><summary>Khởi động 8–10 phút</summary><ol class="small"><li>Xe đạp hoặc đi dốc 3 phút.</li><li>Band external rotation 2×15 (tay trái thêm 1 set), pull-apart ×15, wall slide ×10.</li><li>Cat-camel ×6, giãn gập hông 30 giây/bên, dead bug ×8/bên, bird dog ×8/bên.</li><li>Bài chính: 2–3 set khởi động 50% → 70% → 85%.</li></ol></details>'+
   '<details class="card"><summary>Máy bận?</summary><ol class="small">'+
    '<li><b>Đổi thứ tự được.</b> Bài chính (chest press/bench, squat, RDL, leg press, row tì ngực) nên giữ ở đầu buổi. Bị dời xuống sau thì chấp nhận hụt 1–2 rep hoặc giảm ~5% tạ, ghi "làm sau" vào ghi chú bài.</li>'+
@@ -1224,24 +1254,23 @@ function renderEx(){
  const L=PROGRAM[curType].ex,i=L.findIndex(e=>e.id===exId),e0=L[i],o=exInfo(e0),ex=o.ex,last=o.last,rows=Math.max(o.n,o.logged.length),k0=figKey(e0,curDate),bench=k0==='ua1'&&useV(e0,curDate),k=bench&&bpOn?'bp':k0,g=FIG[k],hw=k==='bp'?ex.how:stepsOf(e0,curDate),ar=Math.min(2.4,Math.max(.74,g[0]/g[1])),x=X[k],vn=V[k]&&V[k][1];curK=k;
  if(stepI!=null&&stepI>=hw.length)stepI=null;
  let hint='';
- if(!ex.target&&last&&last.sets.length&&!softLower(o.ph,curType)&&o.prog.fixed!==true){const allTop=last.sets.every(s=>num(s[1])>=ex.top);const kgs=last.sets.map(s=>s[0]);const same=kgs.every(q=>q&&q===kgs[0]);
-  if(allTop&&same) hint='<p class="hint">Lần trước đạt đỉnh dải ở mọi set → hôm nay tăng tạ.</p>';}
+ if(topHit(o)) hint='<p class="hint">Lần trước đạt đỉnh dải ở mọi set → hôm nay tăng tạ.</p>';
  const phTag=(STP[k]||'')[stepI];
  let h='<a class="back" href="#buoi-tap">Về '+esc(chipLabel(curType))+'</a><div class="hd" style="padding-top:2px"><h1>'+esc(ex.name)+'</h1></div>';
  if(bench)h+='<div class="sb" role="group" aria-label="Chọn cách tập">'+['Máy ép ngực','Bench đòn'].map((q,j)=>'<button data-bp="'+j+'" aria-pressed="'+(bpOn===!!j)+'">'+q+'</button>').join('')+'</div>';
  h+='<div class="mvb"><div style="max-width:min(100%,calc(46vh*'+ar.toFixed(3)+'))">'+plate(ar,ex.name+', từ lúc đầu tới lúc cuối',boxIn(g[0]/g[1],ar),layer(k,0)+layer(k,1),'mv')+'</div></div>';
  h+='<div class="sb" role="group" aria-label="Xem từng bước"><button data-st="" aria-pressed="'+(stepI==null)+'">Cả bài</button>'+hw.map((q,j)=>'<button data-st="'+j+'" aria-pressed="'+(stepI===j)+'" aria-label="Bước '+(j+1)+'">'+(j+1)+'</button>').join('')+'</div>';
  if(stepI!=null)h+='<p class="one" aria-live="polite"><small>'+(PN[phTag]||PN['~'])+'</small>'+esc(hw[stepI])+'</p>';
- h+='<section class="log"'+(stepI==null?' style="border-top:0"':'')+'><div class="big num"><span><b>'+o.n+'</b> set</span><span><b>'+esc(String(ex.reps).split(/[\/ (]/)[0])+'</b> '+(/giây|m$/.test(ex.reps)?esc(ex.reps.replace(/^[\d–]+ ?/,'')):'rep'+(/\//.test(ex.reps)?' mỗi bên':''))+'</span>'+(ex.target&&!ex.target.txt?'<span><b>'+esc(ex.target.kg)+'</b> kg</span>':'')+'</div>';
+ h+='<section class="log"'+(stepI==null?' style="border-top:0"':'')+'><div class="big num"><span><b>'+o.n+'</b> set</span><span><b>'+esc(repOf(ex))+'</b> '+(/giây|m$/.test(ex.reps)?esc(ex.reps.replace(/^[\d–]+ ?/,'')):'rep'+(/\//.test(ex.reps)?' mỗi bên':''))+'</span>'+(ex.target&&!ex.target.txt&&k!=='bp'?'<span><b>'+esc(ex.target.kg)+'</b> kg</span>':'')+'</div>';
  if(ex.target&&ex.target.txt)h+='<p>'+esc(ex.target.txt)+'</p>';
  h+='<p class="small muted">'+(o.rr?'RIR '+esc(o.rr)+', tức RPE '+RPE(o.rr):'Chậm, kiểm soát')+'. '+esc(cap1(ex.rest))+(ex.ss?'. Superset '+ex.ss:'')+'.</p>';
  if(ex.note) h+='<p class="note">'+esc(ex.note)+'</p>';
  if(k==='bp'&&e0.v.note!==ex.note) h+='<p class="note">'+esc(e0.v.note)+'</p>';
  if(last) h+='<p class="last num"><span class="muted">Lần trước, '+dm(last.date)+':</span> <b>'+esc(last.sets.map(fmtSet).join(' · '))+'</b></p>';
  h+=hint+'<div class="sets">';
- for(let j=0;j<rows;j++){const s=o.logged[j]||['',''];const p1=last&&last.sets[j]?last.sets[j]:(last&&last.sets.length?last.sets[last.sets.length-1]:['kg','rep']);const isOk=!!o.ok[j];
-  h+='<div class="set'+(isOk?' ok':'')+'"><span class="i">'+(j+1)+'</span><input type="text" inputmode="decimal" data-ex="'+ex.id+'" data-i="'+j+'" data-f="0" value="'+esc(s[0])+'" placeholder="'+esc((ex.target&&ex.target.kg)||p1[0]||'kg')+'" aria-label="'+esc(ex.name)+' set '+(j+1)+' kg"><span class="x">×</span><input type="text" inputmode="numeric" data-ex="'+ex.id+'" data-i="'+j+'" data-f="1" value="'+esc(s[1])+'" placeholder="'+esc(p1[1]||'rep')+'" aria-label="'+esc(ex.name)+' set '+(j+1)+' rep"><button class="chk" data-ok="'+ex.id+'" data-i="'+j+'" data-rest="'+restSec(ex.rest)+'" aria-pressed="'+isOk+'" aria-label="Xong set '+(j+1)+', bắt đầu nghỉ">'+ICON.check+'</button></div>';}
- h+='</div>';
+ for(let j=0;j<rows;j++){const s=o.logged[j]||['',''];const g1=sugOf(o,j,k==='bp');const isOk=!!o.ok[j];
+  h+='<div class="set'+(isOk?' ok':'')+'"><span class="i">'+(j+1)+'</span><input type="text" inputmode="decimal" data-ex="'+ex.id+'" data-i="'+j+'" data-f="0" value="'+esc(s[0])+'" placeholder="'+esc(g1[0]||'kg')+'" aria-label="'+esc(ex.name)+' set '+(j+1)+' kg"><span class="x">×</span><input type="text" inputmode="numeric" data-ex="'+ex.id+'" data-i="'+j+'" data-f="1" value="'+esc(s[1])+'" placeholder="'+esc(g1[1]||'rep')+'" aria-label="'+esc(ex.name)+' set '+(j+1)+' rep"><button class="chk" data-ok="'+ex.id+'" data-i="'+j+'" data-rest="'+restSec(ex.rest)+'" aria-pressed="'+isOk+'" aria-label="Xong set '+(j+1)+', bắt đầu nghỉ">'+ICON.check+'</button></div>';}
+ const mh=missH(o,k==='bp');h+='</div><p class="small" id="set-miss" role="status"'+(mh?'':' hidden')+'>'+mh+'</p>';
  const ln=lastNote(ex.id,curDate); if(ln) h+='<p class="lastnote">Ghi chú lần trước ('+dm(ln.date)+'): '+esc(ln.note)+'</p>';
  h+='<div class="field exnote"><label for="en-'+ex.id+'">Ghi chú bài</label><textarea id="en-'+ex.id+'" data-exnote="'+ex.id+'" rows="1" placeholder="Nấc ghế, máy, cảm giác, đau, đổi bài…">'+esc((o.sess.exNote&&o.sess.exNote[ex.id])||'')+'</textarea></div></section>';
  h+='<h2>Cách tập'+(bench?bpOn?' với đòn':' trên máy':'')+'</h2><ol class="hows">'+hw.map((q,j)=>'<li><button data-st="'+j+'"><b>'+(j+1)+'</b><span>'+esc(q)+'</span></button></li>').join('')+'</ol>';
@@ -1321,7 +1350,7 @@ const onLog=e=>{
  if(t.dataset.run){const r=ensureRun();r[t.dataset.run]=t.value.trim();save();runCalc();return;}
  if(t.dataset.rpain){const r=ensureRun();const v=+t.value;r.pain[t.dataset.rpain]=v;const o=$('rpo-'+t.dataset.rpain);o.textContent=v;o.className=painLvl(v);painAdvice();save();return;}
  if(t.dataset.exnote){const s=ensureSess();const v=t.value;if(v.trim())s.exNote[t.dataset.exnote]=v;else delete s.exNote[t.dataset.exnote];save();}
- else if(t.dataset.ex){const s=ensureSess();const a=s.ex[t.dataset.ex]||(s.ex[t.dataset.ex]=[]);const i=+t.dataset.i;a[i]=a[i]||['',''];a[i][+t.dataset.f]=t.value.trim();save();}
+ else if(t.dataset.ex){const s=ensureSess();const a=s.ex[t.dataset.ex]||(s.ex[t.dataset.ex]=[]);const i=+t.dataset.i;a[i]=a[i]||['',''];a[i][+t.dataset.f]=t.value.trim();if(s.au&&s.au[t.dataset.ex])delete s.au[t.dataset.ex][i];save();syncMiss();}
  else if(t.dataset.pain){const s=ensureSess();const v=+t.value;s.pain[t.dataset.pain]=v;const o=$('po-'+t.dataset.pain);o.textContent=v;o.className=painLvl(v);painAdvice();save();}
  else if(t.dataset.note){const s=ensureSess();s.note=t.value;save();}
 };
@@ -1330,10 +1359,12 @@ $('session').addEventListener('input',onLog);$('tap-ex').addEventListener('input
 $('tap-ex').addEventListener('click',e=>{
  const bq=e.target.closest('[data-bp]');if(bq){bpOn=bq.dataset.bp==='1';stepI=null;const y=scrollY;renderEx();scrollTo(0,y);return;}
  const q=e.target.closest('[data-st]'); if(q){const far=q.closest('.hows');stepI=q.dataset.st===''?null:+q.dataset.st;const y=scrollY;renderEx();if(far)$('tap-ex').querySelector('.mvb').scrollIntoView({block:'start'});else scrollTo(0,y);return;}
+ if(e.target.closest('[data-fill]')){const o=exOf(),s=ensureSess();o.ok.forEach((v,j)=>{if(lack(o,j))fillSet(o,s,j,isBar());});save();syncSets();return;}
  const b=e.target.closest('[data-ok]'); if(!b) return;
- const s=ensureSess(); const a=s.ok[b.dataset.ok]||(s.ok[b.dataset.ok]=[]); const i=+b.dataset.i; a[i]=!a[i]; save();
+ const s=ensureSess(); const a=s.ok[b.dataset.ok]||(s.ok[b.dataset.ok]=[]); const i=+b.dataset.i; a[i]=!a[i];
+ if(a[i])fillSet(exOf(),s,i,isBar());else unfill(s,b.dataset.ok,i);save();syncSets();
  b.setAttribute('aria-pressed',String(!!a[i])); b.closest('.set').classList.toggle('ok',!!a[i]);
- if(a[i]){const sec=+b.dataset.rest; if(sec>0) startTimer(sec); else toast('Superset: chuyển ngay sang bài kế.');}
+ if(a[i]){const w=exOf();if(lack(w,i)){const e=[...b.closest('.set').querySelectorAll('input')].find(q=>!q.value&&(q.dataset.f==='1'||!noKg(w.ex)));if(e)e.focus();}const sec=+b.dataset.rest; if(sec>0) startTimer(sec); else toast('Superset: chuyển ngay sang bài kế.');}
 });
 $('type-chips').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;curType=b.dataset.type;renderTap();});
 $('pick-date').addEventListener('change',e=>{if(!e.target.value)return;setDay(e.target.value);renderToday();});
